@@ -62,6 +62,15 @@ This pulls every post from dev.to (public API) and the latest posts from Medium 
 
 Each imported post keeps `canonicalUrl` pointing at where it was first published, so search engines don't see duplicate content.
 
+### Adding AWS Builder Center posts
+
+```bash
+cd site
+npm run import:builder
+```
+
+This reads the public AWS Builder Center profile and adds any new post to `site/src/data/builder.json` as a card that links to builder.aws.com. Posts already in the file keep the summary, tags and `featured` flag you edited by hand. It uses the API the profile page itself calls, which isn't documented: if the script stops working, add the post to `builder.json` by hand.
+
 ## Deploying the infrastructure
 
 The site's AWS resources are one CDK stack, `HarshaMathanSite`, in us-east-1 (CloudFront requires its certificate there).

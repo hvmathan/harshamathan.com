@@ -5,8 +5,8 @@ export type Topic = (typeof TOPICS)[number];
 
 // Topics come from each post's tags and title, so imported posts need no hand-tagging.
 const RULES: Array<[Topic, RegExp]> = [
-  ['Generative AI', /\b(genai|ai|bedrock|amazonbedrock|nova|amazonnova|rag|amazonq|agentcore|agents?|anthropic|llama)\b/i],
-  ['Serverless', /\b(serverless|lambda|step ?functions?|stepfunctions|event-driven|eda|microservices|dynamodb)\b/i],
+  ['Generative AI', /\b(genai|ai|bedrock|amazonbedrock|nova|amazonnova|rag|amazonq|agentcore|agents?|anthropic|llama|mcp|kiro|copilot|strands)\b/i],
+  ['Serverless', /\b(serverless|lambda|step ?functions?|stepfunctions|event-driven|eda|microservices|dynamodb|api gateway)\b/i],
   ['Data', /\b(dms|awsdms|aws-dms|cdc|informatica|glue|etl|snowflake|data)\b/i],
   ['Containers', /\b(kubernetes|daemonset|pods?|containers?)\b/i],
   ['Community & career', /\b(certification|re:?invent|speaker|trends|transitioning|career|community|buzz ?words)\b/i],

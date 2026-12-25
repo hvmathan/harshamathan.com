@@ -2,25 +2,52 @@
 import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import Snail from '../components/Snail.astro';
-import { BIO, ELSEWHERE, SITE } from '../site';
+import { ARCHIVES, BIO, ELSEWHERE, SITE } from '../site';
 
-const hasPhoto = existsSync('public/images/harsha.jpg');
-const highlights = [
-  'AWS Community Builder',
-  'Speaker at AWS re:Invent 2026, two sessions',
+const photo = existsSync('public/images/harsha-reinvent.jpg')
+  ? { src: '/images/harsha-reinvent.jpg', caption: 'At AWS re:Invent 2026, Las Vegas' }
+  : existsSync('public/images/harsha.jpg')
+    ? { src: '/images/harsha.jpg', caption: '' }
+    : null;
+
+const community = [
+  'Speaker at AWS re:Invent 2026: two community meetups on AI agents for data pipelines and migration validation',
+  'AWS Community Builder, Serverless (2025, 2026)',
+  'AWS Certification Subject Matter Expert (2022 to now)',
+  'AWS Builder Loft contributor and author on AWS Builder Center',
   'Speaker at AWS Data Day, Amazon Hyderabad (2025)',
-  'AWS Loft India community sessions',
-  'AWS Certification subject matter expert',
+  'LinkedIn Top Data Architecture Voice (2024)',
+];
+
+const certifications = [
   'AWS Certified Generative AI Developer – Professional',
-  'eMasters, IIT Kanpur',
+  'AWS Certified Solutions Architect – Associate',
+  'AWS Certified Developer – Associate',
+  'Google Cloud Professional Data Engineer',
+  'Google Cloud Professional Machine Learning Engineer',
+  'Microsoft Certified: Azure AI Fundamentals',
+  'Informatica Certified Developer',
+];
+
+const career = [
+  { when: '2022 – now', role: 'Data Engineering Manager, previously Principal and Senior Data Engineer', org: 'Verisk · Hyderabad' },
+  { when: '2015 – 2022', role: 'Data Architect', org: 'Virgin Media O2 · Reading, UK' },
+  { when: '2012 – 2015', role: 'Data Developer', org: 'Royal Bank of Scotland · Chennai' },
+];
+
+const education = [
+  { when: '2024 – 2025', what: 'M.S., Data Science and Business Analytics', where: 'IIT Kanpur' },
+  { when: '2007 – 2011', what: 'B.E., Mechanical Engineering', where: 'Anna University' },
 ];
 ---
 <Base title="About" description={BIO.short}>
   <div class="container page">
     <div class="intro">
-      <div class="art">
-        {hasPhoto ? <img src="/images/harsha.jpg" alt="Harsha Mathan" width="320" height="380" /> : <div class="snail"><Snail size="80%" /></div>}
-      </div>
+      <figure class="art">
+        {photo
+          ? <><img src={photo.src} alt="Harsha Mathan" width="320" height="380" />{photo.caption && <figcaption>{photo.caption}</figcaption>}</>
+          : <div class="snail"><Snail size="80%" /></div>}
+      </figure>
       <div class="copy">
         <p class="eyebrow">About</p>
         <h1>Hi, I'm Harsha.</h1>
@@ -31,13 +58,45 @@ const highlights = [
 
     <div class="cols">
       <section>
-        <h2>Highlights</h2>
-        <ul>{highlights.map((h) => <li>{h}</li>)}</ul>
+        <h2>Community &amp; recognition</h2>
+        <ul>{community.map((h) => <li>{h}</li>)}</ul>
       </section>
+      <section>
+        <h2>Certifications</h2>
+        <ul>{certifications.map((h) => <li>{h}</li>)}</ul>
+      </section>
+    </div>
+
+    <div class="cols">
+      <section>
+        <h2>Career</h2>
+        <ol class="timeline">
+          {career.map((c) => (
+            <li><span class="when">{c.when}</span><strong>{c.role}</strong><span class="muted">{c.org}</span></li>
+          ))}
+        </ol>
+      </section>
+      <section>
+        <h2>Education</h2>
+        <ol class="timeline">
+          {education.map((e) => (
+            <li><span class="when">{e.when}</span><strong>{e.what}</strong><span class="muted">{e.where}</span></li>
+          ))}
+        </ol>
+      </section>
+    </div>
+
+    <div class="cols">
       <section id="contact">
         <h2>Get in touch</h2>
         <p>Speaking, community events, or just to say hello: a contact form is coming to this site. Until then, find me on:</p>
         <ul>{ELSEWHERE.map((l) => <li><a href={l.href} rel="me">{l.label}</a></li>)}</ul>
+      </section>
+      <section>
+        <h2>Older writing</h2>
+        <p>I now write on AWS Builder Center. My earlier posts were first published on{' '}
+          {ARCHIVES.map((l, i) => <>{i > 0 && ' and '}<a href={l.href} rel="me">{l.label}</a></>)}, and they're all <a href="/writing/">here on this site</a> too.</p>
+        <p class="small">Views on this site are my own, not my employer's.</p>
       </section>
     </div>
   </div>
@@ -46,16 +105,24 @@ const highlights = [
 <style>
   .page { padding-top: 64px; padding-bottom: 80px; }
   .intro { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
-  .art { flex: 1 1 260px; max-width: 320px; }
+  .art { flex: 1 1 260px; max-width: 320px; margin: 0; }
   .art img { width: 100%; aspect-ratio: 320 / 380; object-fit: cover; border-radius: 28px; box-shadow: var(--shadow); display: block; }
+  figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
   .snail { aspect-ratio: 1 / 1; border-radius: 999px; background: var(--amber-tint); display: flex; align-items: center; justify-content: center; }
   .copy { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
   h1 { font-size: clamp(38px, 5vw, 52px); letter-spacing: -0.025em; font-weight: 800; }
   .lead { font-size: 18px; line-height: 1.7; color: var(--ink-2); }
-  .cols { display: flex; flex-wrap: wrap; gap: 32px 56px; margin-top: 64px; }
-  .cols section { flex: 1 1 320px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 32px 56px; margin-top: 56px; }
+  .cols section { flex: 1 1 320px; min-width: 0; }
   .cols h2 { font-size: 22px; margin-bottom: 12px; }
   .cols p { color: var(--ink-2); }
+  .cols p + p { margin-top: 12px; }
   .cols ul { padding-left: 20px; margin: 12px 0 0; color: var(--ink-2); }
   .cols li + li { margin-top: 8px; }
+  .timeline { list-style: none; margin: 12px 0 0; padding: 0; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 20px 20px; display: flex; flex-direction: column; gap: 2px; color: var(--ink-2); }
+  .timeline li::before { content: ''; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 99px; background: var(--amber); border: 2px solid var(--bg, #fff); }
+  .when { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--amber-text); }
+  .muted { color: var(--muted); font-size: 15px; }
+  .small { font-size: 14px; color: var(--muted) !important; }
 </style>

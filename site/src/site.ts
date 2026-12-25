@@ -19,9 +19,15 @@ export const NAV = [
 
 export const ELSEWHERE = [
   { href: 'https://builder.aws.com/community/@harsha1603?tab=articles', label: 'AWS Builder Center' },
+  { href: 'https://www.linkedin.com/in/hvmathan/', label: 'LinkedIn' },
+  { href: 'https://x.com/hvmathan', label: 'X' },
+  { href: 'https://github.com/hvmathan', label: 'GitHub' },
+];
+
+// Where older posts were first published. Shown on the About page, not in the footer.
+export const ARCHIVES = [
   { href: 'https://dev.to/hvmathan', label: 'dev.to' },
   { href: 'https://medium.com/@harshavignesh1', label: 'Medium' },
-  { href: 'https://github.com/hvmathan', label: 'GitHub' },
 ];
 
 // The three cards under "Things worth reading" on the home page, in order.
@@ -33,6 +39,6 @@ export const FEATURED = [
 ];
 
 export const BIO = {
-  short: 'Engineering manager and AWS Community Builder. I write about serverless, generative AI and data engineering.',
-  long: 'I lead engineering teams and have spent 14+ years building data and cloud systems. As an AWS Community Builder I write, speak and build in public: two sessions at AWS re:Invent 2026, AWS Data Day at Amazon Hyderabad, and AWS Loft India. I came to the cloud after a decade without it, so I write for people making the same move.',
+  short: 'Data engineering manager, AWS Community Builder and AWS re:Invent 2026 speaker. I write about serverless, generative AI and data engineering.',
+  long: "I'm a data engineering manager in Hyderabad with 14+ years in cloud data platforms, analytics and modernization, and I lead engineers across India and the US. I'm also an AWS Community Builder (Serverless) and an AWS Certification Subject Matter Expert. I write on AWS Builder Center and speak at community events: two meetups at AWS re:Invent 2026 and AWS Data Day at Amazon Hyderabad. I came to AWS with a decade of data work behind me, so I write for people making the same move.",
 };
