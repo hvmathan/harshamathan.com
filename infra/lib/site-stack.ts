@@ -15,6 +15,12 @@ export interface SiteStackProps extends StackProps {
   hostedZoneId: string;
   /** owner/name of the GitHub repo allowed to deploy, for example hvmathan/harshamathan.com. */
   githubRepo: string;
+  /**
+   * The start of the repo's OIDC `sub` claim. GitHub's immutable subject format includes the
+   * owner and repo IDs (repo:<owner>@<ownerId>/<repo>@<repoId>), so a renamed or re-created repo
+   * can't assume the role. Check it with: gh api repos/<owner>/<repo>/actions/oidc/customization/sub
+   */
+  githubSubjectPrefix: string;
 }
 
 /**
@@ -121,8 +127,10 @@ function handler(event) {
       description: `Deploys ${domainName} from the main branch of ${props.githubRepo}`,
       maxSessionDuration: Duration.hours(1),
       assumedBy: new iam.OpenIdConnectPrincipal(github, {
-        StringEquals: { 'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com' },
-        StringLike: { 'token.actions.githubusercontent.com:sub': `repo:${props.githubRepo}:ref:refs/heads/main` },
+        StringEquals: {
+          'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
+          'token.actions.githubusercontent.com:sub': `${props.githubSubjectPrefix}:ref:refs/heads/main`,
+        },
       }),
     });
     bucket.grantReadWrite(deployRole);

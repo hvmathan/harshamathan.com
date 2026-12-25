@@ -10,4 +10,5 @@ new SiteStack(app, 'HarshaMathanSite', {
   domainName: 'harshamathan.com',
   hostedZoneId: 'Z057430618M9462GOX2E',
   githubRepo: 'hvmathan/harshamathan.com',
+  githubSubjectPrefix: 'repo:hvmathan@96016431/harshamathan.com@1511059413',
 });
