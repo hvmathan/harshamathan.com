@@ -1,0 +1,28 @@
+{
+  "name": "harshamathan-infra",
+  "version": "1.0.0",
+  "description": "AWS CDK infrastructure for harshamathan.com",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "synth": "cdk synth",
+    "diff": "cdk diff",
+    "deploy": "cdk deploy"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "aws-cdk-lib": "2.279.0",
+    "constructs": "10.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "aws-cdk": "2.1152.0",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
+  },
+  "private": true
+}
