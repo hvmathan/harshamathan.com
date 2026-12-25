@@ -1,21 +1,67 @@
 ---
 import Snail from './Snail.astro';
-import { ELSEWHERE, SITE } from '../site';
+import { ELSEWHERE, NEWSLETTER, SITE } from '../site';
 const follow = ELSEWHERE.filter((l) => ['AWS Builder Center', 'LinkedIn', 'GitHub'].includes(l.label));
 ---
 <section id="newsletter" class="container wrap">
   <div class="band">
     <div class="art"><Snail size="100%" /></div>
     <div class="copy">
-      <p class="pill">Starting January 2027</p>
+      <p class="pill">Starting {NEWSLETTER.firstIssue}</p>
       <h2>{SITE.newsletter}, every two weeks</h2>
       <p class="text">One thing I built, one thing I learned, and the best AWS reads I found. Five minutes, no fluff.</p>
-      <p class="text small">Sign-ups open soon, right here. Until then, follow along on{' '}
-        {follow.map((l, i) => <>{i > 0 && (i === follow.length - 1 ? ' or ' : ', ')}<a href={l.href} rel="me">{l.label}</a></>)}.
-      </p>
+      {NEWSLETTER.open ? (
+        <form class="signup" method="post" action="/api/subscribe" data-signup>
+          <label for="nl-email" class="sr-only">Email address</label>
+          <div class="row">
+            <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" maxlength="254" />
+            <button class="btn btn-amber" type="submit">Subscribe</button>
+          </div>
+          <div class="trap" aria-hidden="true">
+            <label for="nl-company">Company</label>
+            <input id="nl-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <p class="text small" data-status role="status">One email every two weeks. I'll send a link to confirm first, and you can unsubscribe any time. <a href="/privacy/">Privacy</a>.</p>
+        </form>
+      ) : (
+        <p class="text small">Sign-ups open soon, right here. Until then, follow along on{' '}
+          {follow.map((l, i) => <>{i > 0 && (i === follow.length - 1 ? ' or ' : ', ')}<a href={l.href} rel="me">{l.label}</a></>)}.
+        </p>
+      )}
     </div>
   </div>
 </section>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-signup]')) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('[data-status]')!;
+      const button = form.querySelector<HTMLButtonElement>('button')!;
+      const data = Object.fromEntries(new FormData(form));
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok) {
+          form.reset();
+          status.textContent = 'Nearly there: check your inbox and click the link to confirm.';
+        } else {
+          status.textContent = body.error || 'Something went wrong. Please try again in a minute.';
+          button.disabled = false;
+        }
+      } catch {
+        status.textContent = 'Something went wrong. Please try again in a minute.';
+        button.disabled = false;
+      }
+    });
+  }
+</script>
 
 <style>
   .wrap { padding-top: 24px; padding-bottom: 88px; }
@@ -28,5 +74,15 @@ const follow = ELSEWHERE.filter((l) => ['AWS Builder Center', 'LinkedIn', 'GitHu
   .small { font-size: 15px; }
   a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
   a:hover { color: var(--amber); }
+  .signup { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  input[type='email'] { flex: 1 1 260px; min-width: 0; height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid #3A4A56; background: #16252F; color: #FFFFFF; font: inherit; font-size: 16px; }
+  input[type='email']::placeholder { color: #8B98A3; }
+  input[type='email']:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .btn-amber { height: 48px; background: var(--amber); color: var(--ink); border: 0; font-weight: 700; cursor: pointer; }
+  .btn-amber:hover { background: #F2B65A; color: var(--ink); }
+  .btn-amber:disabled { opacity: 0.6; cursor: default; }
+  .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 640px) { .band { padding: 32px 24px; } .art { flex-basis: 140px; } }
 </style>

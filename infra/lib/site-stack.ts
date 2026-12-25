@@ -7,6 +7,7 @@ import * as route53 from 'aws-cdk-lib/aws-route53';
 import * as targets from 'aws-cdk-lib/aws-route53-targets';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import type { Construct } from 'constructs';
+import { Newsletter } from './newsletter';
 
 export interface SiteStackProps extends StackProps {
   /** The apex domain, for example harshamathan.com. */
@@ -34,7 +35,7 @@ export class SiteStack extends Stack {
     const { domainName } = props;
     const wwwName = `www.${domainName}`;
 
-    const zone = route53.HostedZone.fromHostedZoneAttributes(this, 'Zone', {
+    const zone = route53.PublicHostedZone.fromPublicHostedZoneAttributes(this, 'Zone', {
       hostedZoneId: props.hostedZoneId,
       zoneName: domainName,
     });
@@ -89,6 +90,8 @@ function handler(event) {
       },
     });
 
+    const newsletter = new Newsletter(this, 'Newsletter', { domainName, zone, newsletterName: 'Snail Mail' });
+
     const distribution = new cloudfront.Distribution(this, 'Distribution', {
       comment: domainName,
       domainNames: [domainName, wwwName],
@@ -103,6 +106,17 @@ function handler(event) {
         responseHeadersPolicy: headers,
         compress: true,
         functionAssociations: [{ function: viewerRequest, eventType: cloudfront.FunctionEventType.VIEWER_REQUEST }],
+      },
+      // The newsletter API, on the site's own domain (so no CORS). Never cached.
+      additionalBehaviors: {
+        '/api/*': {
+          origin: new origins.HttpOrigin(newsletter.apiDomain),
+          viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+          allowedMethods: cloudfront.AllowedMethods.ALLOW_ALL,
+          cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,
+          originRequestPolicy: cloudfront.OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
+          responseHeadersPolicy: headers,
+        },
       },
       // A missing object in a private bucket comes back as 403; show the site's 404 page instead.
       errorResponses: [

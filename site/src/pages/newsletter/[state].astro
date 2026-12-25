@@ -1,0 +1,47 @@
+---
+// The pages people land on from the sign-up form and from the links in emails.
+import Base from '../../layouts/Base.astro';
+import Snail from '../../components/Snail.astro';
+import { NEWSLETTER, SITE } from '../../site';
+
+export function getStaticPaths() {
+  const STATES: Record<string, { title: string; text: string }> = {
+  'check-your-inbox': {
+    title: 'Check your inbox',
+    text: `I've sent you an email with a link. Click it to confirm, and ${SITE.newsletter} starts arriving in ${NEWSLETTER.firstIssue}. Nothing there? Check your spam folder.`,
+  },
+  confirmed: {
+    title: "You're subscribed",
+    text: `Thank you! ${SITE.newsletter} arrives every two weeks, starting ${NEWSLETTER.firstIssue}. Every email has a link to unsubscribe.`,
+  },
+  unsubscribed: {
+    title: "You're unsubscribed",
+    text: "Your email address has been deleted, and you won't get any more emails from me. You're welcome back any time.",
+  },
+  'link-problem': {
+    title: "That didn't work",
+    text: 'The link may be old or incomplete, or the email address wasn’t valid. Try signing up again, or copy the whole link from the email into your browser.',
+  },
+};
+  return Object.entries(STATES).map(([state, page]) => ({ params: { state }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: { title: string; text: string } };
+---
+<Base title={page.title} description={page.text}>
+  <div class="narrow page">
+    <div class="snail"><Snail size="100%" /></div>
+    <p class="eyebrow">{SITE.newsletter}</p>
+    <h1>{page.title}</h1>
+    <p class="lead">{page.text}</p>
+    <p class="links"><a class="btn btn-dark" href="/">Home</a> <a class="btn btn-outline" href="/writing/">Read the blog</a></p>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 72px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 16px; }
+  .snail { width: 160px; }
+  h1 { font-size: clamp(36px, 5vw, 48px); letter-spacing: -0.025em; font-weight: 800; }
+  .lead { font-size: 18px; line-height: 1.7; color: var(--ink-2); max-width: 60ch; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+</style>

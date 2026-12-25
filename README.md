@@ -10,7 +10,9 @@ It's built the serverless way: a static site on Amazon S3 and CloudFront, define
 Visitor ──HTTPS──► CloudFront ──(OAC)──► S3 bucket (private)
                      │  ACM certificate, HTTP/3, security headers
                      │  CloudFront Function: www → apex, /page → /page/index.html
-Route 53 ── A/AAAA alias records for harshamathan.com and www
+                     └─ /api/* ──► API Gateway (HTTP API) ──► Lambda ──► DynamoDB (subscribers)
+                                                                 └──► Amazon SES (emails)
+Route 53 ── A/AAAA alias records for harshamathan.com and www, plus SES DKIM, MAIL FROM and DMARC records
 
 GitHub (push to main) ──► GitHub Actions ──OIDC──► IAM role (this repo's main branch only)
                             npm run build ─► aws s3 sync ─► CloudFront invalidation
@@ -23,9 +25,19 @@ GitHub (push to main) ──► GitHub Actions ──OIDC──► IAM role (thi
 | **Amazon CloudFront** | Serves the site from edge locations, adds security headers, redirects `www`, maps clean URLs |
 | **Amazon S3** | Holds the built site. The bucket is private; only CloudFront can read it (Origin Access Control) |
 | **AWS IAM** | A GitHub OIDC provider and a deploy role that can only upload to this bucket and clear this cache |
-| **AWS CDK** | Defines all of the above in TypeScript ([infra/lib/site-stack.ts](infra/lib/site-stack.ts)) |
+| **Amazon API Gateway** | The newsletter API at `/api/*`, rate-limited to 5 requests a second |
+| **AWS Lambda** | Handles sign-ups, confirmations and unsubscribes ([infra/lambda/newsletter](infra/lambda/newsletter/index.mjs)) |
+| **Amazon DynamoDB** | One item per subscriber: email, status and a random token used in links |
+| **Amazon SES** | Sends the confirmation emails and the newsletter from `newsletter@harshamathan.com` |
+| **AWS CDK** | Defines all of the above in TypeScript ([infra/lib/site-stack.ts](infra/lib/site-stack.ts), [infra/lib/newsletter.ts](infra/lib/newsletter.ts)) |
 
-Coming next: a small API under `/api/*` (API Gateway, Lambda, DynamoDB) for the newsletter, contact form and likes, with Amazon SES for email.
+## The newsletter (Snail Mail)
+
+Sign-ups use double opt-in: the form saves the address as `pending` and SES sends a confirmation link. Only a click on that link makes it `confirmed`. Every email carries an unsubscribe link, and unsubscribing deletes the address. The form answers the same way whether or not an address is already on the list, so it can't be used to look people up.
+
+- **Turning sign-ups on:** set `NEWSLETTER.open` to `true` in [site/src/site.ts](site/src/site.ts). Do this only once Amazon SES has granted production access: before that, SES can only send to addresses verified in the account, so confirmations fail.
+- **Seeing who has subscribed:** `cd infra && npm run subscribers` writes `infra/subscribers.csv` (ignored by git: it's personal data, never commit it).
+- **Privacy:** the site's [privacy page](site/src/pages/privacy.astro) says what is kept and why. Keep it in step with any change here.
 
 ## Repo layout
 
