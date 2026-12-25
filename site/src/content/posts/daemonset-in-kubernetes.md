@@ -7,6 +7,8 @@ source: "medium"
 originalUrl: "https://medium.com/@harshavignesh1/daemonset-in-kubernetes-746fe24f1f8e"
 canonicalUrl: "https://medium.com/@harshavignesh1/daemonset-in-kubernetes-746fe24f1f8e"
 readingTime: 4
+series: "#40DaysOfKubernetes"
+seriesPart: 12
 draft: false
 imported: true
 ---

@@ -1,0 +1,157 @@
+[
+  {
+    "slug": "2024-06-01_DMS-error---Failed-to-get-the-capture-list-from-the-endpoint-1fa7ec6c1f02.html",
+    "source": "medium",
+    "skipped": "already on the site"
+  },
+  {
+    "slug": "2024-06-01_Troubleshooting-and-Fixing-AWS-DMS-Instance-Creation-Error-ff689d0c2d4b.html",
+    "source": "medium",
+    "skipped": "already on the site"
+  },
+  {
+    "slug": "failure-of-election-exit-poll-predictions-data-architecture-basic-machine-learning-to",
+    "source": "medium",
+    "title": "Failure of Election Exit Poll Predictions: Data Architecture + Basic Machine Learning to Rescue"
+  },
+  {
+    "slug": "dev-vs-operations-docker-as-a-solution",
+    "source": "medium",
+    "title": "Dev vs. Operations: Docker as a Solution"
+  },
+  {
+    "slug": "how-to-dockerize-a-chat-application-with-socket-io",
+    "source": "medium",
+    "title": "How to Dockerize a Chat Application with Socket.IO"
+  },
+  {
+    "slug": "multi-stage-builds-in-docker",
+    "source": "medium",
+    "title": "Multi-Stage Builds in Docker"
+  },
+  {
+    "slug": "world-of-kubernetes-why-when",
+    "source": "medium",
+    "title": "World of Kubernetes - Why ? When ?"
+  },
+  {
+    "slug": "kubernetes-architecture",
+    "source": "medium",
+    "title": "Kubernetes Architecture"
+  },
+  {
+    "slug": "installing-kubernetes-clusters-nodes-and-what-nots",
+    "source": "medium",
+    "title": "Installing Kubernetes — Clusters, Nodes and what-nots :)"
+  },
+  {
+    "slug": "using-aws-cdk-concepts-to-understand-kubernetes-pods",
+    "source": "medium",
+    "title": "Using AWS CDK Concepts to Understand Kubernetes Pods"
+  },
+  {
+    "slug": "replication-controller-and-replication-set-in-kubernetes-deployment",
+    "source": "medium",
+    "title": "Replication Controller and Replication Set in Kubernetes Deployment"
+  },
+  {
+    "slug": "kubernetes-services",
+    "source": "medium",
+    "title": "Kubernetes Services"
+  },
+  {
+    "slug": "namespaces-in-kubernetes",
+    "source": "medium",
+    "title": "Namespaces in Kubernetes"
+  },
+  {
+    "slug": "orchestrate-your-migration-the-smart-way-with-aws-dms-step-function",
+    "source": "medium",
+    "title": "Orchestrate your migration the smart way with AWS DMS + Step Function"
+  },
+  {
+    "slug": "2024-08-11_Hi-Rajat--df9bd97b3b65.html",
+    "source": "medium",
+    "skipped": "response to another post"
+  },
+  {
+    "slug": "2024-08-11_How-to-set-Multi-Container-Pods-in-Kubernetes-278671a9c254.html",
+    "source": "medium",
+    "skipped": "already on the site"
+  },
+  {
+    "slug": "2024-08-12_Correction---The-limitation-is-that-it-should-be-a-SQL-login-and-not-a-windows-login--there-are-no--a97e9d2d15b5.html",
+    "source": "medium",
+    "skipped": "response to another post"
+  },
+  {
+    "slug": "2024-08-17_What-is-Pagination---how-can-you-leverage-it-in-AWS-Step-Function-f8b18e4db274.html",
+    "source": "medium",
+    "skipped": "already on the site"
+  },
+  {
+    "slug": "2024-08-18_DaemonSet-in-Kubernetes-746fe24f1f8e.html",
+    "source": "medium",
+    "skipped": "already on the site"
+  },
+  {
+    "slug": "2024-09-01_AWS-Microservices-and-the-upper-hand-it-provides--0db78be5b6d5.html",
+    "source": "medium",
+    "skipped": "already on the site"
+  },
+  {
+    "slug": "2024-09-01_Embracing-Event-Driven-Architecture--EDA--in-AWS-for-Scalable-Solutions-489b4ee31dd2.html",
+    "source": "medium",
+    "skipped": "already on the site"
+  },
+  {
+    "slug": "2024-10-26_AWS-Glue---Not-Just-an-ETL-Tool--but-So-Much-More--d4eb2fda5d05.html",
+    "source": "medium",
+    "skipped": "already on the site"
+  },
+  {
+    "slug": "2024-11-10_A-Request-to-AWS--Streamlining-DMS-for-Multi-Database-Migrations-775509f11a26.html",
+    "source": "medium",
+    "skipped": "already on the site"
+  },
+  {
+    "slug": "2024-12-03_AWS-RE-Invent-2024---Utility-Computing-e77059b4f3e9.html",
+    "source": "medium",
+    "skipped": "already on the site"
+  },
+  {
+    "slug": "2024-12-19_AWS-Buzz-words---Anthropic--Nova---Meta-s-Llama-3187ec32fc00.html",
+    "source": "medium",
+    "skipped": "already on the site"
+  },
+  {
+    "slug": "2025-01-04_AWS-Step-Function-Limitations-and-How-to-Overcome-Them-89f0237f0327.html",
+    "source": "medium",
+    "skipped": "already on the site"
+  },
+  {
+    "slug": "2025-08-10_Wonderful-blog-Mani--thanks-for-sharing--427ae3bbb6c6.html",
+    "source": "medium",
+    "skipped": "response to another post"
+  },
+  {
+    "slug": "2025-08-30_Woderful-article-Aswin--impressive-real-world-use-case-of-MCP-in-integerating-with-a-broking--0106b195898e.html",
+    "source": "medium",
+    "skipped": "response to another post"
+  },
+  {
+    "slug": "2025-10-09_Unfortunately-No--I-ended-up-creating-seperate-endpoints--thats-the-only-wayforward--bf067c64739e.html",
+    "source": "medium",
+    "skipped": "response to another post"
+  },
+  {
+    "slug": "draft_AI-Powered-Claims-Assistant-0c343a068e93.html",
+    "source": "medium",
+    "skipped": "draft"
+  },
+  {
+    "slug": "draft_post-5633e2d8427e.html",
+    "source": "medium",
+    "skipped": "draft"
+  }
+]

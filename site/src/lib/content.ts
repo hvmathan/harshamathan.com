@@ -8,7 +8,7 @@ const RULES: Array<[Topic, RegExp]> = [
   ['Generative AI', /\b(genai|ai|bedrock|amazonbedrock|nova|amazonnova|rag|amazonq|agentcore|agents?|anthropic|llama)\b/i],
   ['Serverless', /\b(serverless|lambda|step ?functions?|stepfunctions|event-driven|eda|microservices|dynamodb)\b/i],
   ['Data', /\b(dms|awsdms|aws-dms|cdc|informatica|glue|etl|snowflake|data)\b/i],
-  ['Containers', /\b(kubernetes|daemonset|pods?|containers?)\b/i],
+  ['Containers', /\b(kubernetes|daemonset|pods?|containers?|docker|dockerize)\b/i],
   ['Community & career', /\b(certification|re:?invent|speaker|trends|transitioning|career|community|buzz ?words)\b/i],
 ];
 

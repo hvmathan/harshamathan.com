@@ -22,6 +22,10 @@ const REVIEW_FIRST = [/claims assistant/i, /tokenization & data masking/i];
 const SUMMARY_OVERRIDES = {
   'migrating-a-local-multi-agent-travel-system-to-aws-bedrock-agentcore-part-3':
     'Part 3 of the series: moving a local multi-agent travel system onto Amazon Bedrock AgentCore.',
+  'using-aws-cdk-concepts-to-understand-kubernetes-pods':
+    'Part 7 of #40DaysOfKubernetes: if you know how AWS CDK defines infrastructure as code, you already know how to think about creating Kubernetes Pods.',
+  'multi-stage-builds-in-docker':
+    'Part 3 of #40DaysOfKubernetes: why multi-stage builds are a Docker best practice, and how they keep production images small.',
   'what-is-pagination-and-how-can-you-leverage-it-in-aws-step-function':
     'What pagination is, why it matters in almost every system, and how to use it in AWS Step Functions.',
 };
@@ -113,7 +117,25 @@ function convertLiquidTags(md) {
     .replace(/\{%\s*[^%]*%\}/g, '');
 }
 
+// #40DaysOfKubernetes, in the order the posts were published (the posts number themselves the same way).
+const KUBERNETES_SERIES = [
+  'Dev vs. Operations: Docker as a Solution',
+  'How to Dockerize a Chat Application with Socket.IO',
+  'Multi-Stage Builds in Docker',
+  'World of Kubernetes - Why ? When ?',
+  'Kubernetes Architecture',
+  'Installing Kubernetes — Clusters, Nodes and what-nots :)',
+  'Using AWS CDK Concepts to Understand Kubernetes Pods',
+  'Replication Controller and Replication Set in Kubernetes Deployment',
+  'Kubernetes Services',
+  'Namespaces in Kubernetes',
+  'How to set Multi-Container Pods in Kubernetes',
+  'DaemonSet in Kubernetes',
+].map(normTitle);
+
 function seriesFor(title) {
+  const k8s = KUBERNETES_SERIES.indexOf(normTitle(title));
+  if (k8s >= 0) return { series: '#40DaysOfKubernetes', seriesPart: k8s + 1 };
   if (!/bedrock agentcore/i.test(title)) return null;
   const part = /final part/i.test(title) ? 4 : Number((title.match(/part\s*(\d)/i) || [])[1]) || null;
   return { series: 'Building a Proactive AI Travel Agent on AWS Bedrock AgentCore', seriesPart: part };
@@ -234,6 +256,7 @@ async function importMedium(devtoTitles) {
       originalUrl: link,
       canonicalUrl: link,
       readingTime: Math.max(1, Math.round(words / 230)),
+      ...(seriesFor(title) || {}),
       draft: REVIEW_FIRST.some((re) => re.test(title)),
       imported: true,
     }) + body.trim() + '\n');
@@ -241,8 +264,105 @@ async function importMedium(devtoTitles) {
   }
 }
 
-const devtoTitles = await importDevto();
-await importMedium(devtoTitles);
-writeFileSync(join(root, 'site', 'scripts', 'import-report.json'), JSON.stringify(report, null, 2) + '\n');
+// Medium's RSS feed holds only the latest 10 posts. For the rest, download your data
+// from Medium (Settings → Security and apps → Download your information), unzip it, and run:
+//   npm run import:posts -- --medium-export <unzipped folder>
+// Only published stories are imported: drafts and responses (replies to other posts) are
+// skipped, and so is any post already on the site under the same title.
+async function importMediumExport(dir) {
+  const { readdirSync } = await import('node:fs');
+  const postsIn = join(dir, 'posts');
+  // Posts already on the site, by title: their file name and where they came from.
+  const existing = new Map();
+  for (const f of readdirSync(postsDir).filter((f) => f.endsWith('.md'))) {
+    const text = readFileSync(join(postsDir, f), 'utf8');
+    const t = (text.match(/^title:\s*(.+)$/m) || [])[1];
+    const url = (text.match(/^originalUrl:\s*(.+)$/m) || [])[1];
+    if (t) existing.set(normTitle(JSON.parse(t)), { slug: f.replace(/\.md$/, ''), url: url && JSON.parse(url) });
+  }
+  for (const f of readdirSync(postsDir)) usedSlugs.add(f.replace(/\.md$/, ''));
+  // Posts this mode wrote last time (from its report) may be updated; all others are left alone.
+  const reportFile = join(root, 'site', 'scripts', 'import-report-medium-export.json');
+  const ownPosts = new Set(existsSync(reportFile)
+    ? JSON.parse(readFileSync(reportFile, 'utf8')).filter((r) => !r.skipped).map((r) => r.slug)
+    : []);
+
+  const td = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced', bulletListMarker: '-' });
+  td.addRule('figure', {
+    filter: 'figure',
+    replacement: (content, node) => {
+      const img = node.querySelector('img');
+      const cap = node.querySelector('figcaption');
+      const frame = node.querySelector('iframe');
+      if (frame) {
+        const id = (frame.getAttribute('src') || '').match(/youtube\.com\/embed\/([\w-]+)/)?.[1];
+        return id ? `\n\n[Watch on YouTube](https://www.youtube.com/watch?v=${id})\n\n` : '\n\n';
+      }
+      if (!img) return `\n\n${content}\n\n`;
+      const alt = (cap ? cap.textContent : img.getAttribute('alt') || '').trim().replace(/[\[\]]/g, '');
+      return `\n\n![${alt}](${img.getAttribute('src')})${cap && cap.textContent.trim() ? `\n*${cap.textContent.trim()}*` : ''}\n\n`;
+    },
+  });
+  td.addRule('pre', {
+    filter: 'pre',
+    replacement: (_, node) => {
+      const lang = node.getAttribute('data-code-block-lang') || '';
+      return `\n\n\`\`\`${lang}\n${node.textContent.replace(/\n+$/, '')}\n\`\`\`\n\n`;
+    },
+  });
+
+  for (const name of readdirSync(postsIn).filter((f) => f.endsWith('.html')).sort()) {
+    const html = readFileSync(join(postsIn, name), 'utf8');
+    const titleTag = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
+    const title = titleTag.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+    if (name.startsWith('draft_')) { report.push({ slug: name, source: 'medium', skipped: 'draft' }); continue; }
+    if (!/graf--title/.test(html)) { report.push({ slug: name, source: 'medium', skipped: 'response to another post' }); continue; }
+    const link = (html.match(/<a href="([^"]+)" class="p-canonical"/) || [])[1];
+    const before = existing.get(normTitle(title));
+    // Imported before by this mode: update it in place. Imported from dev.to or the RSS feed: leave it.
+    if (before && !ownPosts.has(before.slug)) { report.push({ slug: name, source: 'medium', skipped: 'already on the site' }); continue; }
+    const slug = before ? before.slug : uniqueSlug(title);
+    const file = join(postsDir, `${slug}.md`);
+    if (skipBecauseEdited(file)) { report.push({ slug, source: 'medium', skipped: 'edited by hand' }); continue; }
+
+    let body = (html.match(/<section data-field="body"[^>]*>([\s\S]*?)<\/section>\s*<footer>/) || [])[1] || '';
+    body = body
+      .replace(/<h3[^>]*graf--title[^>]*>[\s\S]*?<\/h3>/, '') // the title, repeated as the first heading
+      .replace(/<h4[^>]*graf--subtitle[^>]*>[\s\S]*?<\/h4>/, '') // the subtitle, used as the summary instead
+      .replace(/<pre([^>]*)>([\s\S]*?)<\/pre>/g, (_, attrs, code) => `<pre${attrs}>${code.replace(/<br\s*\/?>/g, '\n')}</pre>`);
+    let md = td.turndown(body)
+      .replace(/\u00a0/g, ' ')
+      .replace(/^\s*(\* \* \*\s*)+/, ''); // Medium's section break at the very top
+    md = await localiseImages(md, slug);
+
+    const subtitle = ((html.match(/<section data-field="subtitle"[^>]*>([\s\S]*?)<\/section>/) || [])[1] || '')
+      .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const date = (html.match(/class="dt-published" datetime="([^"]+)"/) || [])[1];
+    const words = md.replace(/!\[[^\]]*\]\([^)]*\)/g, '').split(/\s+/).length;
+    writeFileSync(file, frontmatter({
+      title,
+      description: SUMMARY_OVERRIDES[slug] ?? cleanSummary(subtitle && !normTitle(title).startsWith(normTitle(subtitle)) ? subtitle : summaryFrom(md)),
+      date,
+      tags: [],
+      source: 'medium',
+      originalUrl: link,
+      canonicalUrl: link,
+      readingTime: Math.max(1, Math.round(words / 230)),
+      ...(seriesFor(title) || {}),
+      draft: REVIEW_FIRST.some((re) => re.test(title)),
+      imported: true,
+    }) + md.trim() + '\n');
+    report.push({ slug, source: 'medium', title });
+  }
+}
+
+const exportAt = process.argv.indexOf('--medium-export');
+if (exportAt > 0) {
+  await importMediumExport(process.argv[exportAt + 1]);
+} else {
+  const devtoTitles = await importDevto();
+  await importMedium(devtoTitles);
+}
+writeFileSync(join(root, 'site', 'scripts', exportAt > 0 ? 'import-report-medium-export.json' : 'import-report.json'), JSON.stringify(report, null, 2) + '\n');
 for (const r of report) console.log(`${r.skipped ? 'skip' : r.draft ? 'DRAFT' : 'ok  '}  ${r.source.padEnd(6)} ${r.slug}${r.skipped ? `  (${r.skipped})` : ''}`);
 console.log(`\n${report.filter((r) => !r.skipped).length} posts written to site/src/content/posts`);

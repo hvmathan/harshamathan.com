@@ -7,6 +7,8 @@ source: "medium"
 originalUrl: "https://medium.com/@harshavignesh1/how-to-set-multi-container-pods-in-kubernetes-278671a9c254"
 canonicalUrl: "https://medium.com/@harshavignesh1/how-to-set-multi-container-pods-in-kubernetes-278671a9c254"
 readingTime: 2
+series: "#40DaysOfKubernetes"
+seriesPart: 11
 draft: false
 imported: true
 ---

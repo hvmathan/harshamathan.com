@@ -60,6 +60,8 @@ npm run import:posts
 
 This pulls every post from dev.to (public API) and the latest posts from Medium (RSS), converts them to Markdown, and downloads their images into `site/public/images/posts/`. Running it again overwrites imported posts, except any whose frontmatter says `imported: false`: set that once you edit a post by hand.
 
+Medium's RSS feed only holds the latest 10 posts. For older ones, download your data from Medium (Settings → Security and apps → Download your information), unzip it, and run `npm run import:posts -- --medium-export <unzipped folder>`. It imports published stories only (no drafts or replies to other posts), skips any post already on the site, and on a re-run updates only the posts it imported itself.
+
 Each imported post keeps `canonicalUrl` pointing at where it was first published, so search engines don't see duplicate content.
 
 ## Deploying the infrastructure
