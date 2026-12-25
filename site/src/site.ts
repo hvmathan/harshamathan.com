@@ -1,0 +1,38 @@
+// Site-wide settings. Add a link here and it appears in the footer and on the About page.
+export const SITE = {
+  name: 'Harsha Mathan',
+  publication: 'Shell & Steady',
+  newsletter: 'Snail Mail',
+  title: 'Harsha Mathan · Shell & Steady',
+  description: 'Lessons from building serverless, AI and data systems on AWS, from an engineering manager and AWS Community Builder.',
+  tagline: 'Slow and steady ships, as long as you keep showing up.',
+};
+
+export const NAV = [
+  { href: '/writing/', label: 'Writing' },
+  { href: '/notes/', label: 'Notes' },
+  { href: '/quotes/', label: 'Quotes' },
+  { href: '/talks/', label: 'Talks' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/about/', label: 'About' },
+];
+
+export const ELSEWHERE = [
+  { href: 'https://builder.aws.com/community/@harsha1603?tab=articles', label: 'AWS Builder Center' },
+  { href: 'https://dev.to/hvmathan', label: 'dev.to' },
+  { href: 'https://medium.com/@harshavignesh1', label: 'Medium' },
+  { href: 'https://github.com/hvmathan', label: 'GitHub' },
+];
+
+// The three cards under "Things worth reading" on the home page, in order.
+// Use a post's path on this site, or the full URL of an AWS Builder Center post.
+export const FEATURED = [
+  'https://builder.aws.com/content/3Ne37CdTS9zkto2yzf0cmEJLdiH/from-idea-to-live-in-one-evening-a-serverless-quiz-for-my-team-on-aws',
+  '/writing/building-a-proactive-ai-travel-agent-on-aws-my-journey-with-bedrock-agentcore-part-1/',
+  '/writing/i-built-a-serverless-x-twitter-quote-bot-with-aws-lambda-s3-dynamodb/',
+];
+
+export const BIO = {
+  short: 'Engineering manager and AWS Community Builder. I write about serverless, generative AI and data engineering.',
+  long: 'I lead engineering teams and have spent 14+ years building data and cloud systems. As an AWS Community Builder I write, speak and build in public: two sessions at AWS re:Invent 2026, AWS Data Day at Amazon Hyderabad, and AWS Loft India. I came to the cloud after a decade without it, so I write for people making the same move.',
+};

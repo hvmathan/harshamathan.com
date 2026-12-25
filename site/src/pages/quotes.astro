@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const quotes = (await getCollection('quotes')).sort((a, b) => b.data.added.valueOf() - a.data.added.valueOf());
+---
+<Base title="Quotes" description="Quotes Harsha Mathan comes back to, and why.">
+  <div class="container page">
+    <h1>Quotes</h1>
+    <p class="intro">Lines I come back to, and why they stuck.</p>
+    {quotes.length ? (
+      <div class="grid">
+        {quotes.map((q) => (
+          <figure class="quote">
+            <blockquote>“{q.data.text}”</blockquote>
+            <figcaption>— {q.data.author}{q.data.source && <span>, {q.data.source}</span>}</figcaption>
+            {q.data.note && <p class="note">{q.data.note}</p>}
+          </figure>
+        ))}
+      </div>
+    ) : (
+      <p class="empty">The first quotes are being collected. Check back soon.</p>
+    )}
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 64px; padding-bottom: 80px; }
+  h1 { font-size: clamp(38px, 5vw, 48px); letter-spacing: -0.025em; font-weight: 800; }
+  .intro { margin: 12px 0 32px; font-size: 18px; color: var(--muted); }
+  .grid { columns: 3 300px; column-gap: 24px; }
+  .quote { break-inside: avoid; margin: 0 0 24px; padding: 28px; border-radius: var(--radius); background: var(--surface); }
+  blockquote { margin: 0; font-family: var(--font-head); font-size: 22px; line-height: 1.35; font-weight: 600; color: var(--ink); }
+  figcaption { margin-top: 14px; color: var(--muted); font-size: 15px; }
+  .note { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
+  .empty { font-size: 17px; color: var(--muted); padding: 24px; background: var(--surface); border-radius: var(--radius-sm); max-width: 720px; }
+</style>

@@ -18,6 +18,14 @@ const MEDIUM_USER = 'harshavignesh1';
 // Posts that touch on day-job topics: imported as drafts until Harsha has reviewed them.
 const REVIEW_FIRST = [/claims assistant/i, /tokenization & data masking/i];
 
+// Hand-written summaries for posts whose opening lines don't make a good one (they start with links).
+const SUMMARY_OVERRIDES = {
+  'migrating-a-local-multi-agent-travel-system-to-aws-bedrock-agentcore-part-3':
+    'Part 3 of the series: moving a local multi-agent travel system onto Amazon Bedrock AgentCore.',
+  'what-is-pagination-and-how-can-you-leverage-it-in-aws-step-function':
+    'What pagination is, why it matters in almost every system, and how to use it in AWS Step Functions.',
+};
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const postsDir = join(root, 'site', 'src', 'content', 'posts');
 const imagesDir = join(root, 'site', 'public', 'images', 'posts');
@@ -139,6 +147,9 @@ function summaryFrom(md, max = 180) {
   return plain.length > max ? `${plain.slice(0, plain.lastIndexOf(' ', max - 3))}…` : plain;
 }
 
+// Summaries are shown in lists: no bare web addresses, no dangling separators.
+const cleanSummary = (text) => text.replace(/https?:\/\/\S+/g, '').replace(/\s+([-–—:])\s*(?=…|$)/g, '').replace(/\s{2,}/g, ' ').trim();
+
 const report = [];
 
 async function importDevto() {
@@ -156,7 +167,7 @@ async function importDevto() {
     const draft = REVIEW_FIRST.some((re) => re.test(title));
     writeFileSync(file, frontmatter({
       title,
-      description: /\.\.\.\s*$|…\s*$/.test(a.description || '') ? summaryFrom(body) : (a.description || '').trim(),
+      description: SUMMARY_OVERRIDES[slug] ?? cleanSummary(/\.\.\.\s*$|…\s*$/.test(a.description || '') ? summaryFrom(body) : a.description || ''),
       date: a.published_at,
       updated: a.edited_at || undefined,
       tags: a.tags || [],
@@ -216,7 +227,7 @@ async function importMedium(devtoTitles) {
     const words = plain.split(' ').length;
     writeFileSync(file, frontmatter({
       title,
-      description,
+      description: SUMMARY_OVERRIDES[slug] ?? cleanSummary(description),
       date: new Date(pick('pubDate')).toISOString(),
       tags,
       source: 'medium',

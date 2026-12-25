@@ -1,0 +1,93 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { formatDate, getPosts, topicsFor } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, all: posts } }));
+}
+
+const { post, all } = Astro.props;
+const { Content, headings } = await render(post);
+const d = post.data;
+const topics = topicsFor(d.title, d.tags);
+const toc = headings.filter((h) => h.depth === 2);
+const series = d.series
+  ? all.filter((p) => p.data.series === d.series).sort((a, b) => (a.data.seriesPart ?? 0) - (b.data.seriesPart ?? 0))
+  : [];
+const where = d.source === 'devto' ? 'dev.to' : d.source === 'medium' ? 'Medium' : '';
+const related = all
+  .filter((p) => p.id !== post.id && p.data.series !== d.series && topicsFor(p.data.title, p.data.tags).some((t) => topics.includes(t)))
+  .slice(0, 3);
+---
+<Base title={d.title} description={d.description} canonical={d.canonicalUrl} image={d.cover} type="article">
+  <article class="narrow post">
+    <header class="head">
+      <p class="eyebrow">{topics.join(' · ')}</p>
+      <h1>{d.title}</h1>
+      <p class="meta">
+        <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+        {d.readingTime && <> · {d.readingTime} min read</>}
+        {where && d.originalUrl && <> · first published on <a href={d.originalUrl}>{where}</a></>}
+      </p>
+    </header>
+
+    {series.length > 1 && (
+      <nav class="series" aria-label="Series">
+        <p class="series-name">Series · {d.series}</p>
+        <ol>
+          {series.map((p) => (
+            <li>{p.id === post.id ? <strong aria-current="page">{p.data.title}</strong> : <a href={`/writing/${p.id}/`}>{p.data.title}</a>}</li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    {toc.length >= 3 && (
+      <details class="toc">
+        <summary>On this page</summary>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </details>
+    )}
+
+    {d.cover && <img class="cover" src={d.cover} alt="" loading="eager" />}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {d.tags.length > 0 && (
+      <p class="tags">{d.tags.map((t) => <span class="tag">#{t}</span>)}</p>
+    )}
+
+    {related.length > 0 && (
+      <section class="related">
+        <h2>Keep reading</h2>
+        <ul>{related.map((p) => <li><a href={`/writing/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+  <Newsletter />
+</Base>
+
+<style>
+  .post { padding-top: 56px; padding-bottom: 48px; }
+  .head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+  h1 { font-size: clamp(32px, 4.6vw, 46px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 800; }
+  .meta { font-size: 15px; color: var(--muted); }
+  .series { background: var(--surface); border-radius: var(--radius-sm); padding: 20px 24px; margin-bottom: 28px; }
+  .series-name { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amber-text); margin-bottom: 8px; }
+  .series ol { margin: 0; padding-left: 20px; font-size: 16px; }
+  .series li + li { margin-top: 6px; }
+  .toc { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 20px; margin-bottom: 28px; font-size: 16px; }
+  .toc summary { cursor: pointer; font-weight: 600; }
+  .toc ol { margin: 10px 0 0; padding-left: 20px; }
+  .cover { width: 100%; border-radius: var(--radius); margin-bottom: 32px; border: 1px solid var(--line); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+  .related { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .related h2 { font-size: 22px; margin-bottom: 12px; }
+  .related ul { margin: 0; padding-left: 20px; }
+  .related li + li { margin-top: 8px; }
+</style>

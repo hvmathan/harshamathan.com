@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { PROJECTS } from '../data/projects';
+---
+<Base title="Projects" description="Side projects by Harsha Mathan, mostly serverless, on AWS.">
+  <div class="container page">
+    <h1>Projects</h1>
+    <p class="intro">Things I've built in the open, mostly serverless, all on AWS.</p>
+    <div class="grid">
+      {PROJECTS.map((p) => (
+        <article class="project">
+          <h2>{p.name}</h2>
+          <p class="summary">{p.summary}</p>
+          <p class="stack">{p.stack.map((s) => <span class="tag">{s}</span>)}</p>
+          <p class="links">{p.links.map((l) => <a href={l.href}>{l.label} →</a>)}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 64px; padding-bottom: 80px; }
+  h1 { font-size: clamp(38px, 5vw, 48px); letter-spacing: -0.025em; font-weight: 800; }
+  .intro { margin: 12px 0 32px; font-size: 18px; color: var(--muted); }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; }
+  .project { flex: 1 1 320px; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); }
+  h2 { font-size: 22px; }
+  .summary { color: var(--ink-2); font-size: 16px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: auto; font-weight: 600; font-size: 15px; }
+</style>
