@@ -1,0 +1,148 @@
+[
+  {
+    "slug": "i-built-a-serverless-x-twitter-quote-bot-with-aws-lambda-s3-dynamodb",
+    "source": "devto",
+    "title": "I Built a Serverless X (Twitter) Quote Bot with AWS Lambda + S3 + DynamoDB",
+    "draft": false
+  },
+  {
+    "slug": "aws-trends-to-watch-in-2026-agentic-ai-finops-serverless-and-sustainable-infra",
+    "source": "devto",
+    "title": "AWS Trends to Watch in 2026: Agentic AI, FinOps, Serverless, and Sustainable Infra",
+    "draft": false
+  },
+  {
+    "slug": "my-experience-as-a-speaker-at-amazon-hyderabad",
+    "source": "devto",
+    "title": "My Experience as a Speaker at Amazon, Hyderabad",
+    "draft": false
+  },
+  {
+    "slug": "building-a-proactive-ai-travel-agent-on-aws-bedrock-agentcore-final-part",
+    "source": "devto",
+    "title": "Building a Proactive AI Travel Agent on AWS Bedrock AgentCore (Final Part )",
+    "draft": false
+  },
+  {
+    "slug": "migrating-a-local-multi-agent-travel-system-to-aws-bedrock-agentcore-part-3",
+    "source": "devto",
+    "title": "Migrating a Local Multi-Agent Travel System to AWS Bedrock AgentCore(Part 3)",
+    "draft": false
+  },
+  {
+    "slug": "building-a-proactive-ai-travel-agent-on-aws-my-journey-with-bedrock-agentcore-part-2",
+    "source": "devto",
+    "title": "Building a Proactive AI Travel Agent on AWS: My Journey with Bedrock AgentCore (Part 2)",
+    "draft": false
+  },
+  {
+    "slug": "building-a-proactive-ai-travel-agent-on-aws-my-journey-with-bedrock-agentcore-part-1",
+    "source": "devto",
+    "title": "Building a Proactive AI Travel Agent on AWS: My Journey with Bedrock AgentCore (Part 1)",
+    "draft": false
+  },
+  {
+    "slug": "tokenization-and-data-masking-using-lambda-the-700-million-question",
+    "source": "devto",
+    "title": "Tokenization & Data Masking using Lambda - The $700 Million Question",
+    "draft": true
+  },
+  {
+    "slug": "getting-started-with-amazon-q-and-rag-build-an-ai-assistant-using-just-s3-files",
+    "source": "devto",
+    "title": "Getting Started with Amazon Q and RAG: Build an AI Assistant Using Just S3 Files!",
+    "draft": false
+  },
+  {
+    "slug": "ai-powered-resume-shortlister-using-amazon-bedrock",
+    "source": "devto",
+    "title": "AI-Powered Resume Shortlister using Amazon Bedrock",
+    "draft": false
+  },
+  {
+    "slug": "amazon-nova-powered-ai-claims-assistant",
+    "source": "devto",
+    "title": "Amazon Nova Powered AI Claims Assistant",
+    "draft": true
+  },
+  {
+    "slug": "aws-step-function-limitations-and-how-to-overcome-them",
+    "source": "devto",
+    "title": "AWS Step Function Limitations and How to Overcome Them",
+    "draft": false
+  },
+  {
+    "slug": "dms-error-failed-to-get-the-capture-list-from-the-endpoint",
+    "source": "devto",
+    "title": "DMS error - Failed to get the capture list from the endpoint",
+    "draft": false
+  },
+  {
+    "slug": "troubleshooting-and-fixing-aws-dms-instance-creation-error",
+    "source": "devto",
+    "title": "Troubleshooting and Fixing AWS DMS Instance Creation Error",
+    "draft": false
+  },
+  {
+    "slug": "why-aws-dms-is-loved-by-etl-experts",
+    "source": "devto",
+    "title": "Why AWS DMS is loved by ETL experts",
+    "draft": false
+  },
+  {
+    "slug": "decoding-aws-a-guide-to-transitioning-with-over-10-years-of-expertise-and-no-cloud",
+    "source": "devto",
+    "title": "Decoding AWS: A Guide to Transitioning with Over 10 Years of Expertise and No Cloud Background",
+    "draft": false
+  },
+  {
+    "slug": "aws-step-function-limitations-and-how-to-overcome-them-2",
+    "source": "medium",
+    "skipped": "duplicate of a dev.to post"
+  },
+  {
+    "slug": "aws-buzz-words-anthropic-nova-and-meta-s-llama",
+    "source": "medium",
+    "title": "AWS Buzz words — Anthropic, Nova & Meta’s Llama"
+  },
+  {
+    "slug": "aws-re-invent-2024-utility-computing",
+    "source": "medium",
+    "title": "AWS RE:Invent 2024 — Utility Computing"
+  },
+  {
+    "slug": "a-request-to-aws-streamlining-dms-for-multi-database-migrations",
+    "source": "medium",
+    "title": "A Request to AWS: Streamlining DMS for Multi-Database Migrations"
+  },
+  {
+    "slug": "aws-glue-not-just-an-etl-tool-but-so-much-more",
+    "source": "medium",
+    "title": "AWS Glue — Not Just an ETL Tool, but So Much More…"
+  },
+  {
+    "slug": "embracing-event-driven-architecture-eda-in-aws-for-scalable-solutions",
+    "source": "medium",
+    "title": "Embracing Event-Driven Architecture (EDA) in AWS for Scalable Solutions"
+  },
+  {
+    "slug": "aws-microservices-and-the-upper-hand-it-provides",
+    "source": "medium",
+    "title": "AWS Microservices and the upper hand it provides!"
+  },
+  {
+    "slug": "daemonset-in-kubernetes",
+    "source": "medium",
+    "title": "DaemonSet in Kubernetes"
+  },
+  {
+    "slug": "what-is-pagination-and-how-can-you-leverage-it-in-aws-step-function",
+    "source": "medium",
+    "title": "What is Pagination & how can you leverage it in AWS Step Function"
+  },
+  {
+    "slug": "how-to-set-multi-container-pods-in-kubernetes",
+    "source": "medium",
+    "title": "How to set Multi-Container Pods in Kubernetes"
+  }
+]

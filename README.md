@@ -1,2 +1,86 @@
 # harshamathan.com
-Source for harshamathan.com: an Astro site on AWS serverless (S3, CloudFront, Route 53, CDK)
+
+The source for **[harshamathan.com](https://harshamathan.com)**, Harsha Mathan's website and the home of *Shell & Steady*: lessons from building serverless, AI and data systems on AWS.
+
+It's built the serverless way: a static site on Amazon S3 and CloudFront, defined in AWS CDK and deployed by GitHub Actions without any stored AWS keys.
+
+## Architecture
+
+```
+Visitor ──HTTPS──► CloudFront ──(OAC)──► S3 bucket (private)
+                     │  ACM certificate, HTTP/3, security headers
+                     │  CloudFront Function: www → apex, /page → /page/index.html
+Route 53 ── A/AAAA alias records for harshamathan.com and www
+
+GitHub (push to main) ──► GitHub Actions ──OIDC──► IAM role (this repo's main branch only)
+                            npm run build ─► aws s3 sync ─► CloudFront invalidation
+```
+
+| Service | What it does here |
+|---|---|
+| **Amazon Route 53** | The domain and its DNS records |
+| **AWS Certificate Manager** | The free HTTPS certificate for the apex domain and `www` |
+| **Amazon CloudFront** | Serves the site from edge locations, adds security headers, redirects `www`, maps clean URLs |
+| **Amazon S3** | Holds the built site. The bucket is private; only CloudFront can read it (Origin Access Control) |
+| **AWS IAM** | A GitHub OIDC provider and a deploy role that can only upload to this bucket and clear this cache |
+| **AWS CDK** | Defines all of the above in TypeScript ([infra/lib/site-stack.ts](infra/lib/site-stack.ts)) |
+
+Coming next: a small API under `/api/*` (API Gateway, Lambda, DynamoDB) for the newsletter, contact form and likes, with Amazon SES for email.
+
+## Repo layout
+
+```
+infra/            AWS CDK app (TypeScript)
+site/             Astro website
+  src/content/posts/   Posts as Markdown (imported from dev.to and Medium, plus new ones)
+  public/images/posts/ Images for those posts
+  scripts/import-posts.mjs   The importer
+.github/workflows/
+  ci.yml          Builds the site and synthesises the CDK app on every pull request
+  deploy.yml      Builds and deploys the site on every push to main
+```
+
+## Working on the site
+
+You need Node.js 22.23 or later (Astro 7).
+
+```bash
+cd site
+npm install
+npm run dev          # http://localhost:4321
+npm run build        # static files in site/dist
+```
+
+### Importing posts
+
+```bash
+cd site
+npm run import:posts
+```
+
+This pulls every post from dev.to (public API) and the latest posts from Medium (RSS), converts them to Markdown, and downloads their images into `site/public/images/posts/`. Running it again overwrites imported posts, except any whose frontmatter says `imported: false`: set that once you edit a post by hand.
+
+Each imported post keeps `canonicalUrl` pointing at where it was first published, so search engines don't see duplicate content.
+
+## Deploying the infrastructure
+
+The site's AWS resources are one CDK stack, `HarshaMathanSite`, in us-east-1 (CloudFront requires its certificate there).
+
+```bash
+cd infra
+npm install
+npx cdk diff
+npx cdk deploy
+```
+
+The GitHub Actions deploy reads three settings from the repo:
+
+| Name | Kind | Value |
+|---|---|---|
+| `AWS_DEPLOY_ROLE_ARN` | secret | the stack's `DeployRoleArn` output |
+| `SITE_BUCKET` | variable | the stack's `BucketName` output |
+| `DISTRIBUTION_ID` | variable | the stack's `DistributionId` output |
+
+## License
+
+The code is [MIT](LICENSE). The writing and images are © Harsha Mathan, all rights reserved.
