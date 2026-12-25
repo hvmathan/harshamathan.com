@@ -12,7 +12,9 @@ import { TALKS } from '../data/talks';
           <p class="when">{t.date}</p>
           <h2>{t.event}</h2>
           <p class="where">{t.where}</p>
-          {t.title && <p class="title">“{t.title}”</p>}
+          {t.sessions?.map((s) => (
+            <p class="title">“{s.title}”{s.detail && <span class="detail">{s.detail}</span>}</p>
+          ))}
           {t.link && <a href={t.link.href}>{t.link.label} →</a>}
         </li>
       ))}
@@ -30,4 +32,5 @@ import { TALKS } from '../data/talks';
   h2 { font-size: 22px; }
   .where { color: var(--muted); }
   .title { color: var(--ink-2); font-style: italic; }
+  .detail { display: block; font-style: normal; font-size: 14px; color: var(--muted); margin-top: 2px; }
 </style>

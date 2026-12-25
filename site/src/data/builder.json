@@ -4,8 +4,62 @@
     "title": "From idea to live in one evening: a serverless quiz for my team on AWS",
     "summary": "Ask a room \"any questions?\" and it often goes quiet. A live quiz changes that. How I built one on S3, CloudFront, API Gateway, Lambda and DynamoDB in about an hour, and why a session costs about 2 cents.",
     "url": "https://builder.aws.com/content/3Ne37CdTS9zkto2yzf0cmEJLdiH/from-idea-to-live-in-one-evening-a-serverless-quiz-for-my-team-on-aws",
-    "date": "2026-12-20",
+    "date": "2026-12-18",
     "tags": ["Serverless", "DynamoDB", "Lambda"],
     "featured": true
+  },
+  {
+    "id": "necrofort",
+    "title": "NecroFort: Raising a Fortran 77 Cartilage Model from the Dead with Kiro",
+    "summary": "For Kiroween 2026: how I used Kiro's specs, steering, hooks and property-based testing to bring a 1978-era Fortran 77 cartilage research model back to life in safe Rust and WebAssembly, and prove it still gives the same answers.",
+    "url": "https://builder.aws.com/content/3MxXm17d0kkiVont3urWQC2iBiK",
+    "date": "2026-12-03",
+    "tags": ["Kiro", "Rust", "Generative AI"],
+    "featured": false
+  },
+  {
+    "id": "lambda-web-functions-vs-api-gateway",
+    "title": "With AWS Lambda Web Functions, When Do You Still Need API Gateway?",
+    "summary": "I deployed the same IAM-protected Node.js API on Lambda Web Functions and on API Gateway with a Lambda function. Side-by-side code, the SigV4 traps, live benchmarks, the cost maths, and a matrix for choosing between them.",
+    "url": "https://builder.aws.com/content/3MSrVrV2BgWKMWtdNxn3lYfg8Zy",
+    "date": "2026-11-23",
+    "tags": ["Lambda", "API Gateway", "Serverless"],
+    "featured": false
+  },
+  {
+    "id": "last-seat-race-condition",
+    "title": "Finding a last-seat race condition with AWS Emulator",
+    "summary": "Two customers try to book the last concert seat at the same moment. A small Python demo shows how a local DynamoDB endpoint catches that bug before you deploy, and how a coding agent can use the failing test to fix it.",
+    "url": "https://builder.aws.com/content/3M0L1xhgyGcNStLB9RUeyByiou5",
+    "date": "2026-11-12",
+    "tags": ["DynamoDB", "Testing", "Serverless"],
+    "featured": false
+  },
+  {
+    "id": "aws-mcp-server-github-copilot",
+    "title": "Using the AWS MCP Server from Agent Toolkit for AWS with GitHub Copilot",
+    "summary": "How to connect GitHub Copilot in VS Code to the managed AWS MCP Server, so its answers come from current AWS documentation, and how I used it to fix a real AWS DMS deployment error.",
+    "url": "https://builder.aws.com/content/3HSbEuL3lGQeF6iGW51modRA3NA",
+    "date": "2026-08-04",
+    "tags": ["MCP", "GitHub Copilot", "DMS"],
+    "featured": false
+  },
+  {
+    "id": "opportunity-radar",
+    "title": "Weekend Agent Challenge: Opportunity Radar",
+    "summary": "An always-on AI agent on AWS that checks hackathon, credit and community-program feeds every morning, ranks what matters to me, and sends it to my inbox while I'm away.",
+    "url": "https://builder.aws.com/content/3GfQyVXWof7ibNH7Cpr4mFya5KW",
+    "date": "2026-07-18",
+    "tags": ["Agents", "Bedrock", "Serverless"],
+    "featured": false
+  },
+  {
+    "id": "incident-ai-builders",
+    "title": "Building an AI-Powered Incident Response System with Kiro, Amazon Bedrock, RAG, and Strands SDK - Without Writing a Single Line of Code",
+    "summary": "Turning plain error alerts into incident reports with a likely root cause and fix, using Amazon Bedrock, RAG on OpenSearch, Strands multi-agent orchestration and Kiro.",
+    "url": "https://builder.aws.com/content/3AiUgcI9s91T311r2jDwTyvVIgv",
+    "date": "2026-03-09",
+    "tags": ["Bedrock", "Strands Agents", "Kiro"],
+    "featured": false
   }
 ]
