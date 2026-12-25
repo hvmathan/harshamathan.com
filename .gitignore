@@ -7,3 +7,6 @@ cdk-outputs.json
 .env.*
 *.log
 .DS_Store
+
+# Newsletter exports: personal data, never commit
+subscribers*.csv

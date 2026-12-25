@@ -42,3 +42,10 @@ export const BIO = {
   short: 'Data engineering manager, AWS Community Builder and AWS re:Invent 2026 speaker. I write about serverless, generative AI and data engineering.',
   long: "I'm a data engineering manager in Hyderabad with 14+ years in cloud data platforms, analytics and modernization, and I lead engineers across India and the US. I'm also an AWS Community Builder (Serverless) and an AWS Certification Subject Matter Expert. I write on AWS Builder Center and speak at community events: two meetups at AWS re:Invent 2026 and AWS Data Day at Amazon Hyderabad. I came to AWS with a decade of data work behind me, so I write for people making the same move.",
 };
+
+// Snail Mail sign-ups. Keep `open: false` until Amazon SES production access is granted:
+// before that, SES can only email addresses verified in the account, so confirmations would fail.
+export const NEWSLETTER = {
+  open: false,
+  firstIssue: 'January 2027',
+};
