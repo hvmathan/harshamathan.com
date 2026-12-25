@@ -41,7 +41,8 @@ const SOURCE_LABEL: Record<CollectionEntry<'posts'>['data']['source'], string> =
 };
 
 export async function getPosts() {
-  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  // Drafts show while you work on them (npm run dev), never on the live site.
+  const posts = await getCollection('posts', ({ data }) => !data.draft || import.meta.env.DEV);
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
@@ -59,7 +60,7 @@ export async function getArticles(): Promise<FeedItem[]> {
       href: `/writing/${p.id}/`,
       external: false,
       sourceLabel: SOURCE_LABEL[p.data.source],
-      readingTime: p.data.readingTime,
+      readingTime: p.data.readingTime ?? Math.max(1, Math.round((p.body ?? '').split(/\s+/).length / 230)),
       tags: p.data.tags,
       topics: topicsFor(p.data.title, p.data.tags),
       featured: p.data.featured,

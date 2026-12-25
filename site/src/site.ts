@@ -9,11 +9,10 @@ export const SITE = {
 };
 
 export const NAV = [
-  { href: '/writing/', label: 'Writing' },
-  { href: '/notes/', label: 'Notes' },
-  { href: '/quotes/', label: 'Quotes' },
+  { href: '/writing/', label: 'Blogs' },
   { href: '/talks/', label: 'Talks' },
   { href: '/projects/', label: 'Projects' },
+  { href: '/quotes/', label: 'Quotes' },
   { href: '/about/', label: 'About' },
 ];
 

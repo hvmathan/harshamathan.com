@@ -1,6 +1,5 @@
 ---
 import { existsSync } from 'node:fs';
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ArticleRow from '../components/ArticleRow.astro';
 import Snail from '../components/Snail.astro';
@@ -15,7 +14,6 @@ const articles = await getArticles();
 const featured = FEATURED.map((href) => articles.find((a) => a.href === href)).filter((a) => a !== undefined);
 const featuredSeries = new Set(featured.map((f) => f.series).filter(Boolean));
 const latest = collapseSeries(articles.filter((a) => !featured.includes(a) && !(a.series && featuredSeries.has(a.series)))).slice(0, 6);
-const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base>
   <section class="hero">
@@ -45,7 +43,7 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort((a,
   <section class="container block">
     <div class="section-head">
       <h2>Things worth reading</h2>
-      <a href="/writing/">All writing →</a>
+      <a href="/writing/">All blogs →</a>
     </div>
     <div class="cards">
       {featured.map((f) => (
@@ -62,11 +60,11 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort((a,
   <section class="container block split">
     <div class="feed">
       <h2 class="feed-title">Latest</h2>
-      <p class="muted feed-sub">New and recent writing, newest first</p>
+      <p class="muted feed-sub">New and recent posts, newest first</p>
       <div class="rows">
         {latest.map((item) => <ArticleRow item={item} />)}
       </div>
-      <p class="more"><a href="/writing/">Everything I've written →</a></p>
+      <p class="more"><a href="/writing/">All blogs →</a></p>
     </div>
 
     <aside class="side">
@@ -76,18 +74,6 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort((a,
         </div>
         <BioSwitch />
         <a href="/about/">More about me →</a>
-      </section>
-
-      <section>
-        <h2 class="side-title">Notes</h2>
-        <p class="muted side-sub">Short pages I keep updating</p>
-        {notes.length ? (
-          <ul class="list">
-            {notes.map((n) => <li><a href={`/notes/${n.id}/`}>{n.data.title}</a></li>)}
-          </ul>
-        ) : (
-          <p class="soon">The first notes are on their way.</p>
-        )}
       </section>
 
       <section>
@@ -138,8 +124,6 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort((a,
   .panel { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 14px; }
   .panel-head h2 { font-size: 20px; }
   .side-title { font-size: 20px; margin-bottom: 6px; }
-  .side-sub { font-size: 14px; margin-bottom: 8px; }
-  .soon { font-size: 15px; color: var(--muted); padding: 12px 0; }
   .list { list-style: none; padding: 0; margin: 0 0 12px; }
   .list li { padding: 9px 0; border-bottom: 1px solid var(--surface-2); font-size: 16px; }
   .list li:last-child { border-bottom: 0; }

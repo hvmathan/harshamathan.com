@@ -51,6 +51,18 @@ npm run dev          # http://localhost:4321
 npm run build        # static files in site/dist
 ```
 
+### Writing a new post
+
+```bash
+cd site
+npm run new:post -- "My post title"
+npm run dev          # drafts show here, never on the live site
+```
+
+This creates `site/src/content/posts/<slug>.md` as a draft. Write the post in Markdown and put its images in `site/public/images/posts/<slug>/`. When it's ready, set `draft: false`, commit it on a branch and open a pull request: merging it publishes the post.
+
+To share it on AWS Builder Center too, publish it here first, then post it there with a line at the top saying where it was first published, so readers and search engines find the original.
+
 ### Importing posts
 
 ```bash

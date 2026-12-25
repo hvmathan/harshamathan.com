@@ -13,6 +13,7 @@ const { post, all } = Astro.props;
 const { Content, headings } = await render(post);
 const d = post.data;
 const topics = topicsFor(d.title, d.tags);
+const minutes = d.readingTime ?? Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 230));
 const toc = headings.filter((h) => h.depth === 2);
 const series = d.series
   ? all.filter((p) => p.data.series === d.series).sort((a, b) => (a.data.seriesPart ?? 0) - (b.data.seriesPart ?? 0))
@@ -29,7 +30,7 @@ const related = all
       <h1>{d.title}</h1>
       <p class="meta">
         <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
-        {d.readingTime && <> · {d.readingTime} min read</>}
+        <> · {minutes} min read</>
         {where && d.originalUrl && <> · first published on <a href={d.originalUrl}>{where}</a></>}
       </p>
     </header>

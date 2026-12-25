@@ -24,18 +24,6 @@ const posts = defineCollection({
   }),
 });
 
-/** Notes: short evergreen pages that are updated over time, not dated posts. */
-const notes = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().default(''),
-    updated: z.coerce.date(),
-    order: z.number().default(100),
-    draft: z.boolean().default(false),
-  }),
-});
-
 /** Quotes: one entry per quote, in src/data/quotes.json. */
 const quotes = defineCollection({
   loader: file('src/data/quotes.json'),
@@ -62,4 +50,4 @@ const builder = defineCollection({
   }),
 });
 
-export const collections = { posts, notes, quotes, builder };
+export const collections = { posts, quotes, builder };
