@@ -1,6 +1,6 @@
 ---
 title: "Getting Started with Amazon Q and RAG: Build an AI Assistant Using Just S3 Files!"
-description: "Are you someone who has always wondered what the buzzword RAG is all about? If you’ve been following the world of Generative AI, chances are you’ve seen it pop up frequently —…"
+description: "Are you someone who has always wondered what the buzzword RAG is all about? If you’ve been following the world of Generative AI, chances are you’ve seen it pop up frequently…"
 date: "2025-06-04T18:29:30Z"
 updated: "2025-06-04T18:42:21Z"
 tags: ["aws","rag","amazonq"]

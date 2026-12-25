@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate } from '../../lib/content';
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Notes" description="Short pages Harsha Mathan keeps updating: things he believes, and how he works.">
+  <div class="narrow page">
+    <h1>Notes</h1>
+    <p class="intro">Short pages I keep updating as I learn. Unlike posts, they don't go out of date: they change.</p>
+    {notes.length ? (
+      <ul class="notes">
+        {notes.map((n) => (
+          <li>
+            <a href={`/notes/${n.id}/`}>{n.data.title}</a>
+            {n.data.description && <p>{n.data.description}</p>}
+            <p class="when">Updated {formatDate(n.data.updated)}</p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="empty">The first notes are on their way. Slow and steady.</p>
+    )}
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 64px; padding-bottom: 80px; }
+  h1 { font-size: clamp(38px, 5vw, 48px); letter-spacing: -0.025em; font-weight: 800; }
+  .intro { margin: 12px 0 32px; font-size: 18px; color: var(--muted); }
+  .notes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .notes li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .notes a { font-family: var(--font-head); font-size: 21px; font-weight: 700; color: var(--ink); }
+  .notes p { margin-top: 6px; color: var(--ink-2); font-size: 16px; }
+  .notes .when { font-size: 14px; color: var(--muted); }
+  .empty { font-size: 17px; color: var(--muted); padding: 24px; background: var(--surface); border-radius: var(--radius-sm); }
+</style>

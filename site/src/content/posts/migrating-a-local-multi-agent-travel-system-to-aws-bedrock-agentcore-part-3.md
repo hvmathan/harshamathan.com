@@ -1,6 +1,6 @@
 ---
 title: "Migrating a Local Multi-Agent Travel System to AWS Bedrock AgentCore(Part 3)"
-description: "This is the continuation of Blog 1 - https://dev.to/aws-builders/building-a-proactive-ai-travel-agent-on-aws-my-journey-with-bedrock-agentcore-part-1-36c7 and Blog 2-…"
+description: "Part 3 of the series: moving a local multi-agent travel system onto Amazon Bedrock AgentCore."
 date: "2025-09-07T17:07:33Z"
 updated: "2025-09-07T17:25:57Z"
 tags: []

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "serverless-quiz",
+    "title": "From idea to live in one evening: a serverless quiz for my team on AWS",
+    "summary": "Ask a room \"any questions?\" and it often goes quiet. A live quiz changes that. How I built one on S3, CloudFront, API Gateway, Lambda and DynamoDB in about an hour, and why a session costs about 2 cents.",
+    "url": "https://builder.aws.com/content/3Ne37CdTS9zkto2yzf0cmEJLdiH/from-idea-to-live-in-one-evening-a-serverless-quiz-for-my-team-on-aws",
+    "date": "2026-12-20",
+    "tags": ["Serverless", "DynamoDB", "Lambda"],
+    "featured": true
+  }
+]

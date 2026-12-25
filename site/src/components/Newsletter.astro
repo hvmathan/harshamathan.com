@@ -1,0 +1,32 @@
+---
+import Snail from './Snail.astro';
+import { ELSEWHERE, SITE } from '../site';
+const follow = ELSEWHERE.filter((l) => ['AWS Builder Center', 'dev.to', 'GitHub'].includes(l.label));
+---
+<section id="newsletter" class="container wrap">
+  <div class="band">
+    <div class="art"><Snail size="100%" /></div>
+    <div class="copy">
+      <p class="pill">Starting January 2027</p>
+      <h2>{SITE.newsletter}, every two weeks</h2>
+      <p class="text">One thing I built, one thing I learned, and the best AWS reads I found. Five minutes, no fluff.</p>
+      <p class="text small">Sign-ups open soon, right here. Until then, follow along on{' '}
+        {follow.map((l, i) => <>{i > 0 && (i === follow.length - 1 ? ' or ' : ', ')}<a href={l.href} rel="me">{l.label}</a></>)}.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap { padding-top: 24px; padding-bottom: 88px; }
+  .band { border-radius: 28px; background: var(--ink); color: #F3F5F7; padding: 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+  .art { flex: 0 0 200px; background: #16252F; border-radius: 999px; padding: 26px 22px 18px; }
+  .copy { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .pill { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); background: var(--amber); padding: 6px 12px; border-radius: 999px; }
+  h2 { font-size: clamp(28px, 3.4vw, 36px); letter-spacing: -0.02em; }
+  .text { font-size: 17px; line-height: 1.6; color: #C5CED6; }
+  .small { font-size: 15px; }
+  a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--amber); }
+  @media (max-width: 640px) { .band { padding: 32px 24px; } .art { flex-basis: 140px; } }
+</style>

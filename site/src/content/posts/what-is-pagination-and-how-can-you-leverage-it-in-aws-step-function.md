@@ -1,6 +1,6 @@
 ---
 title: "What is Pagination & how can you leverage it in AWS Step Function"
-description: "This is an extension of thishttps://docs.google.com/forms/d/e/1FAIpQLSeAEaj-l6dfvJ-yFEf3ckh7fDmuoqxENaM-Ydzdvqk-bQvHmg/viewform?usp=sflink blog, here I would like to share what…"
+description: "What pagination is, why it matters in almost every system, and how to use it in AWS Step Functions."
 date: "2024-08-17T09:42:14.000Z"
 tags: []
 source: "medium"

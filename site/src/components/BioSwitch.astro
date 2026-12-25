@@ -1,0 +1,31 @@
+---
+import { BIO } from '../site';
+---
+<div class="bio" data-bio>
+  <div class="switch" role="group" aria-label="Bio length">
+    <button type="button" aria-pressed="true" data-len="short">Short</button>
+    <button type="button" aria-pressed="false" data-len="long">Long</button>
+  </div>
+  <p data-text="short">{BIO.short}</p>
+  <p data-text="long" hidden>{BIO.long}</p>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-bio]')) {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('button[data-len]');
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        root.querySelectorAll<HTMLElement>('[data-text]').forEach((p) => (p.hidden = p.dataset.text !== btn.dataset.len));
+      }),
+    );
+  }
+</script>
+
+<style>
+  .bio { display: flex; flex-direction: column; gap: 12px; }
+  .switch { align-self: flex-start; display: flex; padding: 3px; border-radius: 999px; background: var(--surface-2); }
+  .switch button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: transparent; color: var(--muted); font: 600 13px var(--font-body); cursor: pointer; }
+  .switch button[aria-pressed='true'] { background: #FFFFFF; color: var(--ink); box-shadow: 0 1px 2px rgba(14,26,36,0.08); }
+  p { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+</style>

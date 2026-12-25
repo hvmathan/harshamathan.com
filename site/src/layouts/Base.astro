@@ -1,0 +1,92 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/plus-jakarta-sans/800.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { ELSEWHERE, NAV, SITE } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Where this content was first published, when that isn't this site. */
+  canonical?: string;
+  image?: string;
+  type?: 'website' | 'article';
+}
+
+const { title, description = SITE.description, canonical, image, type = 'website' } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.name}` : SITE.title;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
+const path = Astro.url.pathname;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0E1A24" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container bar">
+        <Logo />
+        <nav aria-label="Main" class="nav">
+          {NAV.map((item) => (
+            <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+        <a class="btn btn-primary join" href="/#newsletter">{SITE.newsletter}</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container foot">
+        <span>© {year} {SITE.name} · Built serverless on AWS</span>
+        <nav aria-label="Elsewhere" class="links">
+          {ELSEWHERE.map((l) => <a href={l.href} rel="me">{l.label}</a>)}
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 10; background: var(--ink); color: #FFFFFF; padding: 10px 14px; border-radius: 10px; }
+  .skip:focus { top: 12px; }
+  .site-header { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.92); backdrop-filter: saturate(1.4) blur(8px); position: sticky; top: 0; z-index: 5; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 14px; padding-bottom: 14px; }
+  .nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; font-weight: 500; }
+  .nav a { color: var(--ink); padding: 8px 0; }
+  .nav a[aria-current='page'] { color: var(--teal); font-weight: 600; }
+  .join { min-height: 44px; font-size: 15px; padding: 0 18px; border-radius: 12px; }
+  @media (max-width: 760px) {
+    .site-header { position: static; }
+    .nav { order: 3; width: 100%; gap: 4px 18px; }
+  }
+  .site-footer { border-top: 1px solid var(--line); margin-top: 24px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding-top: 36px; padding-bottom: 52px; font-size: 14px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+</style>

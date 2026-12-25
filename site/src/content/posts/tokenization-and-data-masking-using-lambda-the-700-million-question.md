@@ -1,6 +1,6 @@
 ---
 title: "Tokenization & Data Masking using Lambda - The $700 Million Question"
-description: "How a simple tokenization pipeline could have prevented one of history's worst data breaches https://www.youtube.com/watch?v=vMQwMV62gtU September 7, 2017. Equifax announces a…"
+description: "How a simple tokenization pipeline could have prevented one of history's worst data breaches September 7, 2017. Equifax announces a…"
 date: "2025-06-29T09:05:25Z"
 updated: "2025-06-30T02:20:01Z"
 tags: ["serverless"]

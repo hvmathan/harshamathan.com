@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleRow from '../../components/ArticleRow.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { TOPICS, getArticles } from '../../lib/content';
+
+const articles = await getArticles();
+const topics = TOPICS.filter((t) => articles.some((a) => a.topics.includes(t)));
+const byYear = new Map<number, typeof articles>();
+for (const a of articles) {
+  const y = a.date.getFullYear();
+  byYear.set(y, [...(byYear.get(y) ?? []), a]);
+}
+---
+<Base title="Writing" description="Everything Harsha Mathan has written about serverless, generative AI and data on AWS, in one place.">
+  <div class="narrow page">
+    <h1>Writing</h1>
+    <p class="intro">Everything I've written, in one place: {articles.length} posts so far. Posts first published on AWS Builder Center open there.</p>
+
+    <div class="filters" role="group" aria-label="Filter by topic" data-filters>
+      <button type="button" aria-pressed="true" data-topic="">All</button>
+      {topics.map((t) => <button type="button" aria-pressed="false" data-topic={t}>{t}</button>)}
+    </div>
+    <p class="count muted" aria-live="polite" data-count></p>
+
+    {[...byYear].map(([year, items]) => (
+      <section class="year" data-year>
+        <h2>{year}</h2>
+        <div class="rows">{items.map((item) => <ArticleRow item={item} />)}</div>
+      </section>
+    ))}
+  </div>
+  <Newsletter />
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filters] button');
+  const count = document.querySelector<HTMLElement>('[data-count]');
+  function apply(topic: string) {
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('[data-year]').forEach((section) => {
+      let visible = 0;
+      section.querySelectorAll<HTMLElement>('[data-topics]').forEach((row) => {
+        const match = !topic || row.dataset.topics!.split('|').includes(topic);
+        row.hidden = !match;
+        if (match) visible++;
+      });
+      section.hidden = visible === 0;
+      shown += visible;
+    });
+    if (count) count.textContent = topic ? `${shown} posts about ${topic}` : '';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.topic ?? '') === topic)));
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const topic = b.dataset.topic ?? '';
+    apply(topic);
+    const url = new URL(location.href);
+    if (topic) url.searchParams.set('topic', topic); else url.searchParams.delete('topic');
+    history.replaceState(null, '', url);
+  }));
+  const initial = new URL(location.href).searchParams.get('topic');
+  if (initial) apply(initial);
+</script>
+
+<style>
+  .page { padding-top: 64px; padding-bottom: 40px; }
+  h1 { font-size: clamp(38px, 5vw, 48px); letter-spacing: -0.025em; font-weight: 800; }
+  .intro { margin: 12px 0 28px; font-size: 18px; color: var(--muted); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: #FFFFFF; color: var(--ink-2); font: 500 14px var(--font-body); cursor: pointer; }
+  .filters button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+  .count { min-height: 24px; margin: 10px 0 0; font-size: 14px; }
+  .year { margin-top: 28px; }
+  .year h2 { font-size: 15px; font-family: var(--font-body); font-weight: 600; letter-spacing: 0.06em; color: var(--muted); padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+  .year[hidden] { display: none; }
+  .rows :global(article[hidden]) { display: none; }
+</style>
