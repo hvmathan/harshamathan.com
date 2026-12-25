@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+---
+<Base title="Privacy" description={`What ${SITE.name}'s website collects, and what it doesn't.`}>
+  <div class="narrow page prose">
+    <h1>Privacy</h1>
+    <p>Short version: this site doesn't track you, and the only personal information it keeps is your email address, if you sign up for {SITE.newsletter}.</p>
+
+    <h2>{SITE.newsletter}</h2>
+    <ul>
+      <li><strong>What I keep:</strong> your email address, whether you've confirmed it, and when you signed up.</li>
+      <li><strong>Why:</strong> only to send you {SITE.newsletter}, every two weeks. I don't sell it, share it or use it for anything else.</li>
+      <li><strong>Where:</strong> in my own AWS account (Amazon DynamoDB), and emails are sent with Amazon SES.</li>
+      <li><strong>Confirming:</strong> you're only added after you click the link in the confirmation email, so nobody can sign you up without you knowing.</li>
+      <li><strong>Leaving:</strong> every email has an unsubscribe link. Using it deletes your email address straight away.</li>
+    </ul>
+
+    <h2>Everything else</h2>
+    <p>No analytics, no advertising and no tracking cookies. Like every website, the servers that deliver the pages (Amazon CloudFront) keep standard request logs for a short time to keep the site running and secure.</p>
+
+    <h2>Questions</h2>
+    <p>To ask what I hold about you, or to have it deleted, get in touch through one of the links on the <a href="/about/#contact">About page</a>.</p>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 64px; padding-bottom: 80px; }
+  h1 { font-size: clamp(38px, 5vw, 48px); letter-spacing: -0.025em; font-weight: 800; margin-bottom: 16px; }
+</style>
