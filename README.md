@@ -1,6 +1,6 @@
 # harshamathan.com
 
-The source for **[harshamathan.com](https://harshamathan.com)**, Harsha Mathan's website and the home of *Shell & Steady*: lessons from building serverless, AI and data systems on AWS.
+The source for **[harshamathan.com](https://harshamathan.com)**, Harsha Mathan's website and the home of *Shell & Steady*: lessons from AWS, AI and data systems.
 
 It's built the serverless way: a static site on Amazon S3 and CloudFront, defined in AWS CDK and deployed by GitHub Actions without any stored AWS keys.
 
