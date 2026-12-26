@@ -6,6 +6,8 @@ export const SITE = {
   title: 'Harsha Mathan · Shell & Steady',
   description: 'Lessons from AWS, AI and data systems, from a Data Engineering Manager and AWS Community Builder.',
   tagline: 'Slow and steady ships, as long as you keep showing up.',
+  // Received by Amazon SES and forwarded to a personal inbox (infra/lib/mailbox.ts).
+  email: 'hello@harshamathan.com',
 };
 
 export const NAV = [
