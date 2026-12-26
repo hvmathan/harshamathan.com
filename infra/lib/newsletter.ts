@@ -22,7 +22,10 @@ export interface NewsletterProps {
  * CloudFront serves the API at https://<domain>/api/*, so the site calls it on its own domain.
  */
 export class Newsletter extends Construct {
+  /** The site's HTTP API, served at /api/*. Other features add their routes to it. */
   readonly api: apigw.HttpApi;
+  /** The SES identity for the domain, so other features can send email as it. */
+  readonly identity: ses.EmailIdentity;
 
   constructor(scope: Construct, id: string, props: NewsletterProps) {
     super(scope, id);
@@ -30,7 +33,7 @@ export class Newsletter extends Construct {
 
     // Lets SES send as anything@<domain>: DKIM records, plus a MAIL FROM subdomain (MX + SPF)
     // so the emails pass SPF and DMARC alignment, all created in Route 53.
-    const identity = new ses.EmailIdentity(this, 'Domain', {
+    const identity = this.identity = new ses.EmailIdentity(this, 'Domain', {
       identity: ses.Identity.publicHostedZone(zone),
       mailFromDomain: `mail.${domainName}`,
     });
@@ -68,6 +71,7 @@ export class Newsletter extends Construct {
         SITE_URL: `https://${domainName}`,
         FROM_ADDRESS: `${props.newsletterName} <newsletter@${domainName}>`,
         NEWSLETTER_NAME: props.newsletterName,
+        REPLY_TO: `hello@${domainName}`,
       },
     });
     table.grantReadWriteData(fn);

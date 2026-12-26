@@ -1,0 +1,36 @@
+---
+// Where the mentorship form lands: after sending, or if something was wrong with it.
+import Base from '../../layouts/Base.astro';
+import { MENTORSHIP } from '../../site';
+
+export function getStaticPaths() {
+  const STATES: Record<string, { title: string; text: string }> = {
+    thanks: {
+      title: 'Thank you for applying',
+      text: `Your application has arrived, and I'll read it myself. I'll reply within ${MENTORSHIP.replyWithin} either way. You should also get a short email to say it arrived. If it's not in your inbox, please check your spam or junk folder, and mark it as "Not spam" so my reply reaches you.`,
+    },
+    problem: {
+      title: "That didn't go through",
+      text: 'Something in the form was missing or not quite right, for example the email address. Please go back and check each question, then send it again.',
+    },
+  };
+  return Object.entries(STATES).map(([state, page]) => ({ params: { state }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: { title: string; text: string } };
+---
+<Base title={page.title} description={page.text}>
+  <div class="narrow page">
+    <p class="eyebrow">Mentorship</p>
+    <h1>{page.title}</h1>
+    <p class="lead">{page.text}</p>
+    <p class="links"><a class="btn btn-dark" href="/mentorship/">Back to mentorship</a> <a class="btn btn-outline" href="/writing/">Read the blog</a></p>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 72px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { font-size: clamp(36px, 5vw, 48px); letter-spacing: -0.025em; font-weight: 800; }
+  .lead { font-size: 18px; line-height: 1.7; color: var(--ink-2); max-width: 60ch; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+</style>

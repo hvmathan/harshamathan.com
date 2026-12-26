@@ -1,0 +1,173 @@
+---
+import Base from '../layouts/Base.astro';
+import { MENTORSHIP } from '../site';
+
+const AREAS = [
+  { value: 'aws', label: 'AWS' },
+  { value: 'data', label: 'Data Engineering' },
+  { value: 'ai', label: 'AI' },
+  { value: 'unsure', label: 'Not sure yet' },
+];
+---
+<Base title="Mentorship" description="Free 1:1 mentorship with Harsha Mathan, one month at a time, for people getting started or stuck with AWS, data engineering or AI.">
+  <div class="narrow page">
+    <p class="eyebrow">Free · 1:1 · one month at a time</p>
+    <h1>Mentorship</h1>
+    <p class="lead">Each month I mentor {MENTORSHIP.places}, one to one, for free. No course to sell and no catch. It's my way of giving back to the community.</p>
+
+    <div class="prose">
+      <h2>Who it's for</h2>
+      <ul>
+        <li>You're stuck with AWS, or you're just starting and don't know which way to go.</li>
+        <li>You want to move into data engineering, or grow in it.</li>
+        <li>You're curious about AI but don't know where to begin.</li>
+      </ul>
+
+      <h2>How it works</h2>
+      <ul>
+        <li>One month, four weekends.</li>
+        <li>Each weekend we meet online for about 90 minutes. We go over what you built or learned that week, work through where you're stuck, and agree on the next step.</li>
+        <li>Between sessions, you put in about four hours a week of your own work. That's where most of the learning happens.</li>
+        <li>You can message me between sessions with quick questions.</li>
+        <li>At the start we agree on one clear goal for the month, so we both know what success looks like.</li>
+      </ul>
+
+      <h2>What I ask of you</h2>
+      <p>I'm giving this time freely, so I'm looking for people who can give the same commitment back: about four hours a week for the month, turning up to sessions, and doing the work between them. If now isn't the right month, that's fine. Apply when it is.</p>
+
+      <h2 id="apply">How to apply</h2>
+      {MENTORSHIP.open ? (
+        <p>Fill in the short form below. I read every application myself, choose {MENTORSHIP.places} each month, and reply within {MENTORSHIP.replyWithin} either way. If I can't take you this month, I may ask whether you'd like to be considered for a later one.</p>
+      ) : (
+        <p>Applications are closed for now, because this month's places are filled. Please check back {MENTORSHIP.reopens}.</p>
+      )}
+    </div>
+
+    {MENTORSHIP.open && (
+      <form class="apply" method="post" action="/api/mentorship" data-apply>
+        <div class="two">
+          <p class="field">
+            <label for="m-name">Your name</label>
+            <input id="m-name" name="name" type="text" required maxlength="100" autocomplete="name" />
+          </p>
+          <p class="field">
+            <label for="m-email">Your email</label>
+            <input id="m-email" name="email" type="email" required maxlength="254" autocomplete="email" />
+          </p>
+        </div>
+
+        <p class="field">
+          <label for="m-today">Where are you today?</label>
+          <span class="hint">Your role, and your experience with AWS, data or AI.</span>
+          <textarea id="m-today" name="today" rows="4" required maxlength="1500"></textarea>
+        </p>
+
+        <fieldset class="field">
+          <legend>Which area?</legend>
+          <div class="choices">
+            {AREAS.map((a, i) => (
+              <label class="choice"><input type="radio" name="area" value={a.value} required={i === 0} /> {a.label}</label>
+            ))}
+          </div>
+        </fieldset>
+
+        <p class="field">
+          <label for="m-goal">What are you stuck on, or where would you like to be by the end of the month?</label>
+          <textarea id="m-goal" name="goal" rows="4" required maxlength="2000"></textarea>
+        </p>
+
+        <p class="field">
+          <label for="m-why">Why mentorship, and why now?</label>
+          <textarea id="m-why" name="why" rows="4" required maxlength="2000"></textarea>
+        </p>
+
+        <div class="two">
+          <p class="field">
+            <label for="m-timezone">Your time zone, and when you're usually free at weekends</label>
+            <input id="m-timezone" name="timezone" type="text" required maxlength="300" placeholder="For example: IST, Saturday mornings" />
+          </p>
+          <p class="field">
+            <label for="m-links">LinkedIn or GitHub <span class="optional">(optional)</span></label>
+            <input id="m-links" name="links" type="text" maxlength="300" placeholder="https://" />
+          </p>
+        </div>
+
+        <label class="commit">
+          <input type="checkbox" name="commit" value="yes" required />
+          <span>I can give about four hours a week for four weeks, including a 90-minute session each weekend.</span>
+        </label>
+
+        <div class="trap" aria-hidden="true">
+          <label for="m-company">Company</label>
+          <input id="m-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="submit">
+          <button class="btn btn-primary" type="submit">Send my application</button>
+          <p class="status" data-status role="status">You'll get an email to say it arrived. If it's not in your inbox, check your spam folder. <a href="/privacy/#mentorship">Privacy</a>.</p>
+        </div>
+      </form>
+    )}
+  </div>
+</Base>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-apply]')) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('[data-status]')!;
+      const button = form.querySelector<HTMLButtonElement>('button')!;
+      const data = Object.fromEntries(new FormData(form));
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/mentorship', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok) {
+          location.href = '/mentorship/thanks/';
+        } else {
+          status.textContent = body.error || 'Something went wrong. Please try again in a minute.';
+          button.disabled = false;
+        }
+      } catch {
+        status.textContent = 'Something went wrong. Please try again in a minute.';
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .page { padding-top: 64px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { font-size: clamp(38px, 5vw, 48px); letter-spacing: -0.025em; font-weight: 800; }
+  .lead { font-size: 20px; line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
+  .prose h2:first-child { margin-top: 1.2em; }
+
+  .apply { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); background: #FFFFFF; display: flex; flex-direction: column; gap: 20px; }
+  .two { display: flex; flex-wrap: wrap; gap: 20px; }
+  .two > .field { flex: 1 1 280px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; border: 0; padding: 0; margin: 0; }
+  label, legend { font-weight: 600; color: var(--ink); font-size: 16px; }
+  .hint, .optional { font-weight: 400; color: var(--muted); font-size: 15px; }
+  input[type='text'], input[type='email'], textarea { width: 100%; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: #FFFFFF; color: var(--ink); font: inherit; font-size: 16px; }
+  textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
+  input:focus-visible, textarea:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+  legend { margin-bottom: 8px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 10px; }
+  .choice { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 999px; font-weight: 500; cursor: pointer; }
+  .choice:has(input:checked) { border-color: var(--teal); background: var(--teal-tint); }
+  .commit { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: var(--radius-sm); background: var(--amber-tint); font-weight: 500; line-height: 1.5; cursor: pointer; }
+  .commit input { margin-top: 4px; width: 18px; height: 18px; flex: none; accent-color: var(--teal); }
+  input[type='radio'] { accent-color: var(--teal); }
+  .submit { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .submit button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+  .submit button:disabled { opacity: 0.6; cursor: default; }
+  .status { flex: 1 1 280px; font-size: 15px; color: var(--muted); }
+  .status a { text-decoration: underline; text-underline-offset: 3px; }
+  .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 640px) { .apply { padding: 22px; } }
+</style>

@@ -13,7 +13,7 @@ import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
 
 const db = new DynamoDBClient({});
 const ses = new SESv2Client({});
-const { TABLE_NAME, TOKEN_INDEX, SITE_URL, FROM_ADDRESS, NEWSLETTER_NAME } = process.env;
+const { TABLE_NAME, TOKEN_INDEX, SITE_URL, FROM_ADDRESS, NEWSLETTER_NAME, REPLY_TO } = process.env;
 
 const RESEND_AFTER_MS = 10 * 60 * 1000; // don't send a second confirmation email within 10 minutes
 const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
@@ -65,6 +65,7 @@ async function sendConfirmation(email, token) {
   await ses.send(new SendEmailCommand({
     FromEmailAddress: FROM_ADDRESS,
     Destination: { ToAddresses: [email] },
+    ...(REPLY_TO && { ReplyToAddresses: [REPLY_TO] }),
     Content: {
       Simple: {
         Subject: { Data: `Confirm your ${NEWSLETTER_NAME} subscription` },

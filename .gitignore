@@ -10,3 +10,6 @@ cdk-outputs.json
 
 # Newsletter exports: personal data, never commit
 subscribers*.csv
+
+# SMTP sign-in for Gmail's "Send mail as": a secret, never commit
+gmail-smtp.txt

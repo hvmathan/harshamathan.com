@@ -8,7 +8,7 @@ export function getStaticPaths() {
   const STATES: Record<string, { title: string; text: string }> = {
   'check-your-inbox': {
     title: 'Check your inbox',
-    text: `I've sent you an email with a link. Click it to confirm, and ${SITE.newsletter} starts arriving in ${NEWSLETTER.firstIssue}. Nothing there? Check your spam folder.`,
+    text: `I've sent you an email with a link. Click it to confirm, and ${SITE.newsletter} starts arriving in ${NEWSLETTER.firstIssue}. Can't find it? Please check your spam or junk folder as well, and mark it as "Not spam" so future issues land in your inbox.`,
   },
   confirmed: {
     title: "You're subscribed",

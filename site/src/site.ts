@@ -4,16 +4,16 @@ export const SITE = {
   publication: 'Shell & Steady',
   newsletter: 'Snail Mail',
   title: 'Harsha Mathan · Shell & Steady',
-  description: 'Lessons from building serverless, AI and data systems on AWS, from an engineering manager and AWS Community Builder.',
+  description: 'Lessons from AWS, AI and data systems, from a Data Engineering Manager and AWS Community Builder.',
   tagline: 'Slow and steady ships, as long as you keep showing up.',
 };
 
 export const NAV = [
-  { href: '/writing/', label: 'Writing' },
-  { href: '/notes/', label: 'Notes' },
-  { href: '/quotes/', label: 'Quotes' },
+  { href: '/writing/', label: 'Blogs' },
   { href: '/talks/', label: 'Talks' },
   { href: '/projects/', label: 'Projects' },
+  { href: '/mentorship/', label: 'Mentorship' },
+  { href: '/quotes/', label: 'Quotes' },
   { href: '/about/', label: 'About' },
 ];
 
@@ -39,8 +39,8 @@ export const FEATURED = [
 ];
 
 export const BIO = {
-  short: 'Data engineering manager, AWS Community Builder and AWS re:Invent 2026 speaker. I write about serverless, generative AI and data engineering.',
-  long: "I'm a data engineering manager in Hyderabad with 14+ years in cloud data platforms, analytics and modernization, and I lead engineers across India and the US. I'm also an AWS Community Builder (Serverless) and an AWS Certification Subject Matter Expert. I write on AWS Builder Center and speak at community events: two meetups at AWS re:Invent 2026 and AWS Data Day at Amazon Hyderabad. I came to AWS with a decade of data work behind me, so I write for people making the same move.",
+  short: 'Data Engineering Manager, AWS Community Builder and AWS re:Invent 2026 speaker. I write about serverless, generative AI and data engineering.',
+  long: "I'm a Data Engineering Manager in Hyderabad with 14+ years in cloud data platforms, analytics and modernization, and I lead Data Engineers and BI Developers working across India and the US. I'm also an AWS Community Builder (Serverless) and an AWS Certification Subject Matter Expert. I write on AWS Builder Center and speak at community events: two meetups at AWS re:Invent 2026 and AWS Data Day at Amazon Hyderabad. I came to AWS with a decade of data work behind me, so I write for people making the same move.",
 };
 
 // Snail Mail sign-ups. SES production access was granted on 2026-12-25. Setting `open: false` hides the form:
@@ -48,4 +48,14 @@ export const BIO = {
 export const NEWSLETTER = {
   open: true,
   firstIssue: 'January 2027',
+};
+
+// Free 1:1 mentorship. Set `open: false` to close applications (for example once this month's
+// places are filled); the page stays up and says when to check back.
+export const MENTORSHIP = {
+  open: true,
+  places: 'one or two people',
+  replyWithin: 'two weeks',
+  // Shown when applications are closed.
+  reopens: 'next month',
 };
