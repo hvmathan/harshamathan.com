@@ -5,7 +5,6 @@ import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import type * as ses from 'aws-cdk-lib/aws-ses';
-import * as ssm from 'aws-cdk-lib/aws-ssm';
 import { Construct } from 'constructs';
 import { join } from 'node:path';
 
@@ -15,12 +14,10 @@ export interface MentorshipProps {
   api: apigw.HttpApi;
   /** The domain's SES identity (from the newsletter). */
   identity: ses.EmailIdentity;
-  /**
-   * An SSM parameter holding the address that applications are emailed to.
-   * Kept out of the repo, which is public. Create it before deploying:
-   *   aws ssm put-parameter --name <name> --type String --value you@example.com
-   */
-  notifyParameterName: string;
+  /** Where applications are emailed, for example hello@<domain> (forwarded to a personal inbox). */
+  notifyTo: string;
+  /** Where replies to the applicant's "it arrived" email go. */
+  replyTo: string;
 }
 
 /**
@@ -54,8 +51,8 @@ export class Mentorship extends Construct {
         TABLE_NAME: table.tableName,
         SITE_URL: `https://${props.domainName}`,
         FROM_ADDRESS: `Harsha Mathan <mentorship@${props.domainName}>`,
-        // Resolved by CloudFormation at deploy time, so the address never appears in the code.
-        NOTIFY_TO: ssm.StringParameter.valueForStringParameter(this, props.notifyParameterName),
+        NOTIFY_TO: props.notifyTo,
+        REPLY_TO: props.replyTo,
       },
     });
     table.grantReadWriteData(fn);

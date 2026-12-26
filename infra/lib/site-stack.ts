@@ -7,6 +7,7 @@ import * as route53 from 'aws-cdk-lib/aws-route53';
 import * as targets from 'aws-cdk-lib/aws-route53-targets';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import type { Construct } from 'constructs';
+import { Mailbox } from './mailbox';
 import { Mentorship } from './mentorship';
 import { Newsletter } from './newsletter';
 
@@ -92,11 +93,19 @@ function handler(event) {
     });
 
     const newsletter = new Newsletter(this, 'Newsletter', { domainName, zone, newsletterName: 'Snail Mail' });
+    const mailbox = new Mailbox(this, 'Mailbox', {
+      domainName,
+      zone,
+      identity: newsletter.identity,
+      localPart: 'hello',
+      forwardToParameterName: '/harshamathan.com/mail/forward-to',
+    });
     new Mentorship(this, 'Mentorship', {
       domainName,
       api: newsletter.api,
       identity: newsletter.identity,
-      notifyParameterName: '/harshamathan.com/mentorship/notify-to',
+      notifyTo: mailbox.address,
+      replyTo: mailbox.address,
     });
 
     const distribution = new cloudfront.Distribution(this, 'Distribution', {

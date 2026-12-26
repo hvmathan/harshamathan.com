@@ -12,7 +12,9 @@ Visitor ──HTTPS──► CloudFront ──(OAC)──► S3 bucket (private)
                      │  CloudFront Function: www → apex, /page → /page/index.html
                      └─ /api/* ──► API Gateway (HTTP API) ──► Lambda ──► DynamoDB (subscribers, mentorship applications)
                                                                  └──► Amazon SES (emails)
-Route 53 ── A/AAAA alias records for harshamathan.com and www, plus SES DKIM, MAIL FROM and DMARC records
+Mail to hello@ ──MX──► Amazon SES (receiving: spam/virus scan) ──► S3 (raw copy, 30 days)
+                                                              └──► Lambda ──► SES ──► personal inbox
+Route 53 ── A/AAAA alias records for harshamathan.com and www, plus MX, SPF, SES DKIM, MAIL FROM and DMARC records
 
 GitHub (push to main) ──► GitHub Actions ──OIDC──► IAM role (this repo's main branch only)
                             npm run build ─► aws s3 sync ─► CloudFront invalidation
@@ -28,9 +30,9 @@ GitHub (push to main) ──► GitHub Actions ──OIDC──► IAM role (thi
 | **Amazon API Gateway** | The site's API at `/api/*` (newsletter and mentorship), rate-limited to 5 requests a second |
 | **AWS Lambda** | Newsletter sign-ups, confirmations and unsubscribes ([infra/lambda/newsletter](infra/lambda/newsletter/index.mjs)), and mentorship applications ([infra/lambda/mentorship](infra/lambda/mentorship/index.mjs)) |
 | **Amazon DynamoDB** | One item per subscriber (email, status and a random token used in links), and one per mentorship applicant, deleted after six months by TTL |
-| **Amazon SES** | Sends the confirmation emails and the newsletter from `newsletter@harshamathan.com` |
-| **AWS Systems Manager** | A Parameter Store value with the address mentorship applications are emailed to, so it stays out of this public repo |
-| **AWS CDK** | Defines all of the above in TypeScript ([infra/lib/site-stack.ts](infra/lib/site-stack.ts), [infra/lib/newsletter.ts](infra/lib/newsletter.ts), [infra/lib/mentorship.ts](infra/lib/mentorship.ts)) |
+| **Amazon SES** | Sends the confirmation emails and the newsletter from `newsletter@harshamathan.com`, and receives mail for `hello@harshamathan.com` |
+| **AWS Systems Manager** | A Parameter Store value with the personal inbox that `hello@` forwards to, so it stays out of this public repo |
+| **AWS CDK** | Defines all of the above in TypeScript ([infra/lib/site-stack.ts](infra/lib/site-stack.ts), [infra/lib/newsletter.ts](infra/lib/newsletter.ts), [infra/lib/mentorship.ts](infra/lib/mentorship.ts), [infra/lib/mailbox.ts](infra/lib/mailbox.ts)) |
 
 ## The newsletter (Snail Mail)
 
@@ -42,11 +44,17 @@ Sign-ups use double opt-in: the form saves the address as `pending` and SES send
 
 ## Mentorship applications
 
-The [mentorship page](site/src/pages/mentorship.astro) has an application form that posts to `/api/mentorship`. The Lambda checks the answers, emails the application to the address in the SSM parameter `/harshamathan.com/mentorship/notify-to` (reply to that email to write to the applicant), saves it in DynamoDB, and sends the applicant a fixed "it arrived" note. One application per address every 30 days; DynamoDB deletes each one after about six months.
+The [mentorship page](site/src/pages/mentorship.astro) has an application form that posts to `/api/mentorship`. The Lambda checks the answers, emails the application to `hello@harshamathan.com` (reply to that email to write to the applicant), saves it in DynamoDB, and sends the applicant a fixed "it arrived" note. One application per address every 30 days; DynamoDB deletes each one after about six months.
 
-- **Before the first deploy**, create the parameter (the address is kept out of the repo):
-  `aws ssm put-parameter --name /harshamathan.com/mentorship/notify-to --type String --value you@example.com`
 - **Closing applications** (for example once the month's places are filled): set `MENTORSHIP.open` to `false` in [site/src/site.ts](site/src/site.ts). The page stays up and says when to check back.
+
+## hello@harshamathan.com
+
+A real address with no mail server ([infra/lib/mailbox.ts](infra/lib/mailbox.ts)). The domain's MX record points at Amazon SES. SES scans each message, saves the raw copy in a private S3 bucket (deleted after 30 days) and invokes the [forwarder](infra/lambda/mail-forwarder/index.mjs), which sends it on to a personal inbox as `"<sender> via harshamathan.com" <hello@harshamathan.com>`, with Reply-To set to the real sender. Spam, viruses and mail that fails DMARC with a reject policy are dropped.
+
+- **Before the first deploy**, store the personal inbox (kept out of the repo):
+  `aws ssm put-parameter --name /harshamathan.com/mail/forward-to --type String --value you@gmail.com`
+- **Replying as hello@** from Gmail: run `cd infra && npm run smtp-credentials`. It writes an SES SMTP sign-in to `infra/gmail-smtp.txt` (ignored by git). Add it in Gmail under Settings → Accounts and Import → Send mail as, then delete the file. The SMTP user can only send as `hello@harshamathan.com`.
 
 ## Repo layout
 

@@ -10,7 +10,8 @@
     "synth": "cdk synth",
     "diff": "cdk diff",
     "deploy": "cdk deploy",
-    "subscribers": "node scripts/subscribers.mjs"
+    "subscribers": "node scripts/subscribers.mjs",
+    "smtp-credentials": "node scripts/smtp-credentials.mjs"
   },
   "keywords": [],
   "author": "",

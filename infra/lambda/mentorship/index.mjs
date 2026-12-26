@@ -2,14 +2,14 @@
 //
 //   POST /api/mentorship   the application form (+ "company", a hidden field only bots fill in)
 //
-// Saves the application, emails it to the site owner (reply-to: the applicant), and sends the
+// Saves the application, emails it to hello@ (reply-to: the applicant), and sends the
 // applicant a short note to say it arrived. Each application is deleted after six months (DynamoDB TTL).
 import { DynamoDBClient, GetItemCommand, PutItemCommand } from '@aws-sdk/client-dynamodb';
 import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
 
 const db = new DynamoDBClient({});
 const ses = new SESv2Client({});
-const { TABLE_NAME, SITE_URL, FROM_ADDRESS, NOTIFY_TO } = process.env;
+const { TABLE_NAME, SITE_URL, FROM_ADDRESS, NOTIFY_TO, REPLY_TO } = process.env;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const REAPPLY_AFTER_MS = 30 * DAY_MS; // one application per address per month
@@ -112,6 +112,7 @@ async function thankApplicant(email) {
   await ses.send(new SendEmailCommand({
     FromEmailAddress: FROM_ADDRESS,
     Destination: { ToAddresses: [email] },
+    ReplyToAddresses: [REPLY_TO],
     Content: {
       Simple: {
         Subject: { Data: 'Your mentorship application has arrived' },

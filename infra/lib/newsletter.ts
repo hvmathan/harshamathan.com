@@ -71,6 +71,7 @@ export class Newsletter extends Construct {
         SITE_URL: `https://${domainName}`,
         FROM_ADDRESS: `${props.newsletterName} <newsletter@${domainName}>`,
         NEWSLETTER_NAME: props.newsletterName,
+        REPLY_TO: `hello@${domainName}`,
       },
     });
     table.grantReadWriteData(fn);
