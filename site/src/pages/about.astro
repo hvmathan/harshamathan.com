@@ -89,7 +89,8 @@ const education = [
     <div class="cols">
       <section id="contact">
         <h2>Get in touch</h2>
-        <p>Speaking, community events, or just to say hello: a contact form is coming to this site. Until then, find me on:</p>
+        <p>Speaking, community events, mentorship, or just to say hello: email me at <a class="email" href={`mailto:${SITE.email}`}>{SITE.email}</a>. I read every message myself.</p>
+        <p>You can also find me on:</p>
         <ul>{ELSEWHERE.map((l) => <li><a href={l.href} rel="me">{l.label}</a></li>)}</ul>
       </section>
       <section>

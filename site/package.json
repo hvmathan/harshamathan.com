@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "import:posts": "node --use-system-ca scripts/import-posts.mjs",
     "import:builder": "node --use-system-ca scripts/import-builder.mjs",
-    "new:post": "node scripts/new-post.mjs"
+    "new:post": "node scripts/new-post.mjs",
+    "add:x": "node --use-system-ca scripts/add-x-post.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.20",

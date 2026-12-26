@@ -92,6 +92,17 @@ This creates `site/src/content/posts/<slug>.md` as a draft. Write the post in Ma
 
 To share it on AWS Builder Center too, publish it here first, then post it there with a line at the top saying where it was first published, so readers and search engines find the original.
 
+### The "On X" card
+
+The home page shows up to three hand-picked posts from X, built into the page: no X scripts, cookies or tracking. To add one:
+
+```bash
+cd site
+npm run add:x -- https://x.com/hvmathan/status/<id>
+```
+
+It reads the post's text and date from X's public oEmbed endpoint (no API key) and saves them to `site/src/data/x-posts.json`, newest first. Edit or delete entries there by hand.
+
 ### Importing posts
 
 ```bash
