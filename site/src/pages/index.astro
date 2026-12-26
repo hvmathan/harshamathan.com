@@ -22,7 +22,7 @@ const latest = collapseSeries(articles.filter((a) => !featured.includes(a) && !(
       <div class="hero-copy">
         <p class="eyebrow">{SITE.publication} · a publication from {SITE.name}</p>
         <h1>Lessons from AWS, AI and data systems.</h1>
-        <p class="lede">Hi, I'm Harsha, a Data Engineering Manager in Hyderabad and an AWS Community Builder. I experiment with AWS, data and AI, and share what I learn with the community, especially the problems people get stuck on. Expect real projects, honest write-ups and the occasional mistake.</p>
+        <p class="lede">Hi, I'm Harsha, a Data Engineering Manager and an AWS Community Builder. I experiment with AWS, data and AI, and share what I learn with the community, especially the problems people get stuck on. Expect real projects, honest write-ups and the occasional mistake.</p>
         <p class="signature">{SITE.tagline}</p>
         <div class="actions">
           <a class="btn btn-dark" href="/writing/">Start reading</a>
@@ -47,6 +47,8 @@ const latest = collapseSeries(articles.filter((a) => !featured.includes(a) && !(
       </figure>
     </div>
   </section>
+
+  <Newsletter placement="top" />
 
   <section class="container block">
     <div class="section-head">
@@ -95,8 +97,6 @@ const latest = collapseSeries(articles.filter((a) => !featured.includes(a) && !(
       </section>
     </aside>
   </section>
-
-  <Newsletter />
 </Base>
 
 <style>
