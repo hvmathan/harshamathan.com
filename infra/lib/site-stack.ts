@@ -7,6 +7,7 @@ import * as route53 from 'aws-cdk-lib/aws-route53';
 import * as targets from 'aws-cdk-lib/aws-route53-targets';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import type { Construct } from 'constructs';
+import { Mentorship } from './mentorship';
 import { Newsletter } from './newsletter';
 
 export interface SiteStackProps extends StackProps {
@@ -91,6 +92,12 @@ function handler(event) {
     });
 
     const newsletter = new Newsletter(this, 'Newsletter', { domainName, zone, newsletterName: 'Snail Mail' });
+    new Mentorship(this, 'Mentorship', {
+      domainName,
+      api: newsletter.api,
+      identity: newsletter.identity,
+      notifyParameterName: '/harshamathan.com/mentorship/notify-to',
+    });
 
     const distribution = new cloudfront.Distribution(this, 'Distribution', {
       comment: domainName,
@@ -107,7 +114,7 @@ function handler(event) {
         compress: true,
         functionAssociations: [{ function: viewerRequest, eventType: cloudfront.FunctionEventType.VIEWER_REQUEST }],
       },
-      // The newsletter API, on the site's own domain (so no CORS). Never cached.
+      // The site's API (newsletter and mentorship), on the site's own domain (so no CORS). Never cached.
       additionalBehaviors: {
         '/api/*': {
           origin: new origins.HttpOrigin(newsletter.apiDomain),

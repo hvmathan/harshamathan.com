@@ -87,6 +87,9 @@ const year = new Date().getFullYear();
     .site-header { position: static; }
     .nav { order: 3; width: 100%; gap: 4px 18px; }
   }
+  @media (max-width: 480px) {
+    .nav { justify-content: space-between; gap: 4px 10px; font-size: 14px; }
+  }
   .site-footer { border-top: 1px solid var(--line); margin-top: 24px; }
   .foot { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding-top: 36px; padding-bottom: 52px; font-size: 14px; color: var(--muted); }
   .links { display: flex; flex-wrap: wrap; gap: 8px 20px; }

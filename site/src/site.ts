@@ -12,6 +12,7 @@ export const NAV = [
   { href: '/writing/', label: 'Blogs' },
   { href: '/talks/', label: 'Talks' },
   { href: '/projects/', label: 'Projects' },
+  { href: '/mentorship/', label: 'Mentorship' },
   { href: '/quotes/', label: 'Quotes' },
   { href: '/about/', label: 'About' },
 ];
@@ -47,4 +48,14 @@ export const BIO = {
 export const NEWSLETTER = {
   open: true,
   firstIssue: 'January 2027',
+};
+
+// Free 1:1 mentorship. Set `open: false` to close applications (for example once this month's
+// places are filled); the page stays up and says when to check back.
+export const MENTORSHIP = {
+  open: true,
+  places: 'one or two people',
+  replyWithin: 'two weeks',
+  // Shown when applications are closed.
+  reopens: 'next month',
 };
