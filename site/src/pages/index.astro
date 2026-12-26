@@ -5,8 +5,9 @@ import ArticleRow from '../components/ArticleRow.astro';
 import Snail from '../components/Snail.astro';
 import Newsletter from '../components/Newsletter.astro';
 import BioSwitch from '../components/BioSwitch.astro';
+import XCard from '../components/XCard.astro';
 import { collapseSeries, getArticles, metaLine } from '../lib/content';
-import { FEATURED, SITE } from '../site';
+import { FEATURED, MENTORSHIP, SITE } from '../site';
 import { TALKS } from '../data/talks';
 
 const hasPhoto = existsSync('public/images/harsha.jpg');
@@ -21,11 +22,18 @@ const latest = collapseSeries(articles.filter((a) => !featured.includes(a) && !(
       <div class="hero-copy">
         <p class="eyebrow">{SITE.publication} · a publication from {SITE.name}</p>
         <h1>Lessons from AWS, AI and data systems.</h1>
-        <p class="lede">Real projects, honest write-ups and the occasional mistake. {SITE.tagline}</p>
+        <p class="lede">Hi, I'm Harsha, a Data Engineering Manager in Hyderabad and an AWS Community Builder. I experiment with AWS, data and AI, and share what I learn with the community, especially the problems people get stuck on. Expect real projects, honest write-ups and the occasional mistake.</p>
+        <p class="signature">{SITE.tagline}</p>
         <div class="actions">
           <a class="btn btn-dark" href="/writing/">Start reading</a>
           <a class="btn btn-outline" href="#newsletter">{SITE.newsletter}: every two weeks</a>
         </div>
+        {MENTORSHIP.open && (
+          <a class="mentor-note" href="/mentorship/">
+            <span class="mentor-pill">Free</span>
+            <span>1:1 mentorship every month, for anyone who feels stuck with AWS, data or AI. <strong>Apply →</strong></span>
+          </a>
+        )}
       </div>
       <figure class="hero-art">
         {hasPhoto ? (
@@ -76,6 +84,8 @@ const latest = collapseSeries(articles.filter((a) => !featured.includes(a) && !(
         <a href="/about/">More about me →</a>
       </section>
 
+      <XCard />
+
       <section>
         <h2 class="side-title">Speaking</h2>
         <ul class="list plain">
@@ -95,7 +105,12 @@ const latest = collapseSeries(articles.filter((a) => !featured.includes(a) && !(
   .hero-copy { flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
   .hero h1 { font-size: clamp(38px, 5.2vw, 58px); line-height: 1.07; letter-spacing: -0.025em; font-weight: 800; }
   .lede { font-size: 19px; color: var(--muted); max-width: 620px; }
+  .signature { margin-top: -8px; font-size: 19px; font-style: italic; color: var(--amber-text); max-width: 620px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px; }
+  .mentor-note { align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; max-width: 620px; padding: 10px 16px 10px 10px; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--line); color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+  .mentor-note:hover { text-decoration: none; border-color: var(--teal); color: var(--ink); }
+  .mentor-note strong { color: var(--teal); white-space: nowrap; }
+  .mentor-pill { flex: none; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); background: var(--amber); padding: 5px 10px; border-radius: 999px; }
   .hero-art { margin: 0; flex: 1 1 320px; max-width: 440px; }
   .snail-circle { aspect-ratio: 1 / 1; border-radius: 999px; background: var(--amber-tint); display: flex; align-items: center; justify-content: center; }
   .photo-wrap { position: relative; }

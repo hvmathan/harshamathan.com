@@ -1,0 +1,52 @@
+---
+// "On X" on the home page: a few hand-picked posts, built into the page.
+// No X scripts, cookies or tracking. Add a post with: npm run add:x -- <post link>
+import posts from '../data/x-posts.json';
+import { ELSEWHERE, SITE } from '../site';
+
+const profile = ELSEWHERE.find((l) => l.label === 'X')!.href;
+const handle = profile.replace(/\/$/, '').split('/').pop();
+const shown = (posts as Array<{ url: string; date: string | null; text: string }>).slice(0, 3);
+const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<section class="panel x">
+  <div class="who">
+    <img src="/images/harsha.jpg" alt="" width="48" height="48" loading="lazy" />
+    <div>
+      <h2>On X</h2>
+      <a class="handle" href={profile} rel="me">@{handle}</a>
+    </div>
+  </div>
+
+  {shown.length ? (
+    <ul class="posts">
+      {shown.map((p) => (
+        <li>
+          <a class="post" href={p.url} rel="noopener">
+            <span class="text">{p.text}</span>
+            {p.date && <span class="date">{fmt(p.date)} ↗</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="empty">Quick notes on AWS, data and AI, and what I'm building next.</p>
+  )}
+
+  <a class="btn btn-dark follow" href={`https://x.com/intent/follow?screen_name=${handle}`} rel="noopener">Follow {SITE.name.split(' ')[0]} on X</a>
+</section>
+
+<style>
+  .panel { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+  .who { display: flex; align-items: center; gap: 14px; }
+  .who img { width: 48px; height: 48px; border-radius: 999px; object-fit: cover; object-position: 50% 20%; flex: none; }
+  h2 { font-size: 20px; line-height: 1.2; }
+  .handle { font-size: 15px; color: var(--muted); }
+  .posts { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .post { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--surface); color: var(--ink-2); }
+  .post:hover { text-decoration: none; background: var(--surface-2); color: var(--ink); }
+  .text { font-size: 15px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .date { font-size: 13px; color: var(--muted); }
+  .empty { font-size: 15px; color: var(--muted); }
+  .follow { align-self: flex-start; min-height: 42px; font-size: 15px; padding: 0 16px; border-radius: 12px; }
+</style>
