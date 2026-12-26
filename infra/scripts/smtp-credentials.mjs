@@ -14,7 +14,7 @@ import { join } from 'node:path';
 
 const STACK = 'HarshaMathanSite';
 const REGION = 'us-east-1';
-const aws = (...args) => JSON.parse(execFileSync('aws', [...args, '--region', REGION, '--output', 'json'], { encoding: 'utf8', shell: process.platform === 'win32' }));
+const aws = (...args) => JSON.parse(execFileSync('aws', [...args, '--region', REGION, '--output', 'json'], { encoding: 'utf8' }));
 
 // The SES SMTP password is derived from the secret key (AWS documents this algorithm).
 function smtpPassword(secret, region) {
