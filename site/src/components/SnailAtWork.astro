@@ -1,0 +1,55 @@
+---
+// The Shell & Steady snail at a laptop: eye stalks bob, it blinks, code types out and a
+// "shipped" badge pops up. Plain SVG + CSS. Still when the visitor has Reduce Motion on.
+interface Props { label?: string }
+const { label } = Astro.props;
+---
+<svg class="saw" viewBox="0 0 380 200" width="100%" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <g class="saw-shell">
+    <path d="M20 176 C20 160 40 152 70 152 L188 152 L188 100 C188 82 200 70 212 70 C224 70 236 82 236 100 L236 140 C236 150 246 156 252 166 C256 174 250 184 238 184 L40 184 C28 184 20 182 20 176 Z" fill="#5FA8A0"></path>
+  </g>
+  <g class="saw-stalk saw-stalk-l"><path d="M202 74 L191 40" stroke="#3E7F78" stroke-width="5" stroke-linecap="round"></path><circle cx="190" cy="37" r="7" fill="#0E1A24"></circle></g>
+  <g class="saw-stalk saw-stalk-r"><path d="M224 74 L235 42" stroke="#3E7F78" stroke-width="5" stroke-linecap="round"></path><circle cx="236" cy="39" r="7" fill="#0E1A24"></circle></g>
+  <g class="saw-eyes"><circle cx="204" cy="98" r="5" fill="#0E1A24"></circle><circle cx="222" cy="98" r="5" fill="#0E1A24"></circle></g>
+  <path d="M204 114 C209 121 217 121 222 114" fill="none" stroke="#0E1A24" stroke-width="4" stroke-linecap="round"></path>
+  <g class="saw-coil">
+    <circle cx="108" cy="96" r="66" fill="#E9A23B"></circle>
+    <path d="M108 96 m0 -8 a8 8 0 1 1 -8 8 a17 17 0 1 1 17 17 a27 27 0 1 1 -27 -27 a38 38 0 1 1 38 38 a50 50 0 1 1 -50 -50" fill="none" stroke="#7A4207" stroke-width="6" stroke-linecap="round"></path>
+  </g>
+  <rect x="268" y="112" width="92" height="62" rx="7" fill="#0E1A24" stroke="#3E7F78" stroke-width="3"></rect>
+  <path d="M256 176 L372 176 L366 184 L262 184 Z" fill="#C9CFD5"></path>
+  <rect class="saw-line saw-line-1" x="280" y="126" width="40" height="6" rx="3" fill="#E9A23B"></rect>
+  <rect class="saw-line saw-line-2" x="280" y="140" width="58" height="6" rx="3" fill="#5FA8A0"></rect>
+  <rect class="saw-line saw-line-3" x="280" y="154" width="30" height="6" rx="3" fill="#F3F5F7"></rect>
+  <rect class="saw-cursor" x="314" y="153" width="4" height="8" rx="1" fill="#F3F5F7"></rect>
+  <g class="saw-bubble">
+    <rect x="262" y="70" width="104" height="30" rx="15" fill="#0B5D6B"></rect>
+    <path d="M276 85 l6 6 l11 -12" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    <text x="299" y="90" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">shipped</text>
+  </g>
+</svg>
+
+<style>
+.saw { overflow: visible; }
+.saw-stalk-l { transform-box: view-box; transform-origin: 202px 74px; animation: saw-bob 3.2s ease-in-out infinite; }
+.saw-stalk-r { transform-box: view-box; transform-origin: 224px 74px; animation: saw-bob 3.2s ease-in-out infinite reverse; }
+.saw-eyes { transform-box: fill-box; transform-origin: center; animation: saw-blink 5s infinite; }
+.saw-coil { transform-box: view-box; transform-origin: 108px 96px; animation: saw-breathe 6s ease-in-out infinite; }
+.saw-line { transform-box: fill-box; transform-origin: left center; animation-duration: 7s; animation-iteration-count: infinite; }
+.saw-line-1 { animation-name: saw-type-1; }
+.saw-line-2 { animation-name: saw-type-2; }
+.saw-line-3 { animation-name: saw-type-3; }
+.saw-cursor { animation: saw-cursor 7s steps(1) infinite; }
+.saw-bubble { transform-box: fill-box; transform-origin: 30% 100%; animation: saw-bubble 7s ease-out infinite; }
+@keyframes saw-bob { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes saw-blink { 0%, 90%, 96%, 100% { transform: scaleY(1); } 93% { transform: scaleY(0.1); } }
+@keyframes saw-breathe { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes saw-type-1 { 0% { transform: scaleX(0); } 14%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes saw-type-2 { 0%, 14% { transform: scaleX(0); } 32%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes saw-type-3 { 0%, 32% { transform: scaleX(0); } 44%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes saw-cursor { 0%, 44% { opacity: 0; } 46%, 54%, 62%, 70% { opacity: 1; } 50%, 58%, 66%, 74%, 100% { opacity: 0; } }
+@keyframes saw-bubble { 0%, 56% { opacity: 0; transform: translateY(8px) scale(0.6); } 62%, 84% { opacity: 1; transform: translateY(0) scale(1); } 92%, 100% { opacity: 0; transform: translateY(-6px) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .saw-stalk-l, .saw-stalk-r, .saw-eyes, .saw-coil, .saw-line, .saw-cursor, .saw-bubble { animation: none; }
+}
+</style>
