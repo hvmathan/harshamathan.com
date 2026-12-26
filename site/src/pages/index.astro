@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import ArticleRow from '../components/ArticleRow.astro';
 import Snail from '../components/Snail.astro';
+import SnailAtWork from '../components/SnailAtWork.astro';
 import Newsletter from '../components/Newsletter.astro';
 import BioSwitch from '../components/BioSwitch.astro';
 import XCard from '../components/XCard.astro';
@@ -39,7 +40,7 @@ const latest = collapseSeries(articles.filter((a) => !featured.includes(a) && !(
         {hasPhoto ? (
           <div class="photo-wrap">
             <img class="photo" src="/images/harsha.jpg" alt="Harsha Mathan" width="440" height="520" loading="eager" fetchpriority="high" />
-            <span class="snail-badge"><Snail size="100%" label="The Shell & Steady snail" /></span>
+            <span class="snail-badge"><SnailAtWork label="The Shell & Steady snail, smiling, at a laptop" /></span>
           </div>
         ) : (
           <div class="snail-circle"><Snail size="78%" label="The Shell & Steady snail" /></div>
@@ -115,7 +116,7 @@ const latest = collapseSeries(articles.filter((a) => !featured.includes(a) && !(
   .snail-circle { aspect-ratio: 1 / 1; border-radius: 999px; background: var(--amber-tint); display: flex; align-items: center; justify-content: center; }
   .photo-wrap { position: relative; }
   .photo { display: block; width: 100%; aspect-ratio: 440 / 520; object-fit: cover; border-radius: 28px; box-shadow: var(--shadow); }
-  .snail-badge { position: absolute; left: -28px; bottom: -22px; width: 42%; background: #FFFFFF; border-radius: 999px; padding: 12px 14px 6px; box-shadow: var(--shadow); }
+  .snail-badge { position: absolute; left: -28px; bottom: -22px; width: 58%; background: #FFFFFF; border-radius: 999px; padding: 14px 16px 6px; box-shadow: var(--shadow); }
   @media (max-width: 640px) { .snail-badge { left: -8px; } .hero-grid { padding-top: 48px; padding-bottom: 64px; } }
 
   .block { padding-top: 72px; }

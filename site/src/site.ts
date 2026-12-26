@@ -50,6 +50,10 @@ export const BIO = {
 export const NEWSLETTER = {
   open: true,
   firstIssue: 'January 2027',
+  // The snail on the sign-up box crawls from `opened` to the flag on `firstIssueDate`, one bit a day.
+  // After that date the track hides until it's pointed at the next issue.
+  opened: '2026-12-25',
+  firstIssueDate: '2027-01-15',
 };
 
 // Free 1:1 mentorship. Set `open: false` to close applications (for example once this month's
