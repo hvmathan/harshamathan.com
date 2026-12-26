@@ -63,7 +63,7 @@ const year = new Date().getFullYear();
 
     <footer class="site-footer">
       <div class="container foot">
-        <span>© {year} {SITE.name} · Built with &lt;3 using AWS</span>
+        <span>© {year} {SITE.name} · Built with <span class="heart" role="img" aria-label="love">♥</span> using AWS</span>
         <nav aria-label="Elsewhere" class="links">
           {ELSEWHERE.map((l) => <a href={l.href} rel="me">{l.label}</a>)}
           <a href="/rss.xml">RSS</a>
@@ -91,6 +91,7 @@ const year = new Date().getFullYear();
     .nav { justify-content: space-between; gap: 4px 10px; font-size: 14px; }
   }
   .site-footer { border-top: 1px solid var(--line); margin-top: 24px; }
+  .heart { color: #D94848; }
   .foot { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding-top: 36px; padding-bottom: 52px; font-size: 14px; color: var(--muted); }
   .links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 </style>
