@@ -42,7 +42,7 @@ export const FEATURED = [
 
 export const BIO = {
   short: 'Data Engineering Manager, AWS Community Builder and AWS re:Invent 2026 speaker. I write about serverless, generative AI and data engineering.',
-  long: "I'm a Data Engineering Manager in Hyderabad with 14+ years in cloud data platforms, analytics and modernization, and I lead Data Engineers and BI Developers working across India and the US. I'm also an AWS Community Builder (Serverless) and an AWS Certification Subject Matter Expert. I write on AWS Builder Center and speak at community events: two meetups at AWS re:Invent 2026 and AWS Data Day at Amazon Hyderabad. I came to AWS with a decade of data work behind me, so I write for people making the same move.",
+  long: "I'm a Data Engineering Manager with 14+ years in cloud data platforms, analytics and modernization, and I lead Data Engineers and BI Developers working across India and the US. I'm also an AWS Community Builder (Serverless) and an AWS Certification Subject Matter Expert. I write on AWS Builder Center and speak at community events: two meetups at AWS re:Invent 2026 and AWS Data Day at Amazon Hyderabad. I came to AWS with a decade of data work behind me, so I write for people making the same move.",
 };
 
 // Snail Mail sign-ups. SES production access was granted on 2026-12-25. Setting `open: false` hides the form:
